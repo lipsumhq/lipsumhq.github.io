@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lipsum
 
-## Getting Started
+The website for Lipsum, an independent studio that designs, builds, and
+publishes apps. **Lips for the great I AM.**
 
-First, run the development server:
+Live at **https://lipsumhq.github.io**.
+
+## Develop
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+pnpm lint
+pnpm build      # writes the static site to out/
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Built with Next.js 16 and Tailwind CSS 4. `pnpm` is pinned in `package.json`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy
 
-## Learn More
+Every push to `main` publishes the site. The workflow in
+`.github/workflows/deploy.yml` lints, runs `pnpm build`, and deploys `out/` to
+GitHub Pages. Progress shows in the repo's **Actions** tab.
 
-To learn more about Next.js, take a look at the following resources:
+The site is a static export (`output: "export"` in `next.config.ts`), because
+GitHub Pages only serves files. So:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Every page is rendered at build time. Nothing that needs a server works:
+  API routes, server actions, `cookies()`/`headers()`, middleware, redirects.
+- Images are not resized. Keep files in `assets/` at about 3× the size they're
+  shown at.
+- `cacheComponents` and `partialPrefetching` stay off. They don't support
+  static export yet.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Custom domain:** to move off `lipsumhq.github.io`, set the domain in the
+repo's Settings → Pages, point DNS at GitHub Pages, and change `metadataBase`
+in `app/layout.tsx`.
 
-## Deploy on Vercel
+## Where things are
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Path                                 | What it is                                            |
+| ------------------------------------ | ----------------------------------------------------- |
+| `app/page.tsx`                       | The homepage: hero and apps                           |
+| `app/apps/<app>/legal/{privacy,terms}` | Each app's privacy policy and terms of service       |
+| `lib/apps.ts`                        | The list of apps shown on the homepage                |
+| `assets/apps/`                       | App icons                                             |
+| `components/`                        | Logo mark, wordmark, header, app card, legal page     |
+| `app/globals.css`                    | Colors (light and dark), motion, legal page text      |
+| `app/icon.svg`                       | The favicon                                           |
+| `brand/`                             | PNG exports of the logo, mark and app icons           |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Add an app
+
+1. Add a square icon to `assets/apps/` (192px is plenty).
+2. Add an entry to `apps` in `lib/apps.ts`: name, a one-line description, the
+   icon, store links, and an optional website. With no store links the card
+   says "Coming soon".
+
+The grid works for any number of apps. With an odd number, the first app gets
+the full-width card, so order matters a little.
+
+### Add an app's legal pages
+
+Copy `app/apps/crescendo/legal/` to `app/apps/<slug>/legal/` and replace the
+sections. `components/legal/legal-page.tsx` provides the layout: the
+privacy/terms switch, numbered sections and the "On this page" list.
+
+## Brand
+
+- **Colors:** near-black `#0B0B0B` and white `#FFFFFF`, plus grays for
+  secondary text and hairlines. No gradients, stock photos or clip art. Light
+  and dark mode follow the visitor's system setting.
+- **Type:** Outfit for everything.
+- **Wordmark:** "Lip" in Outfit ExtraLight (200) and "sum" in Medium (500),
+  letter spacing -3%. Never change the split. "Sum" is Latin for "I am", and
+  the weight on it is the meaning of the name.
+- **Logo mark:** a sound wave of rounded bars with a dot at each end. The
+  geometry in `components/logo-mark.tsx` is the official SVG; never move or
+  resize its shapes.
+- **Shapes:** rounded corners and pills, echoing the bars.
+- **Motion:** subtle, and none at all for visitors who ask for reduced motion.
+- **Voice:** a warm, plain, neutral studio voice ("Lipsum…"). Joyful, never
+  salesy. Faith is stated honestly and briefly, without preaching.
