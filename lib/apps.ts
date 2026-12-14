@@ -1,6 +1,6 @@
 import type { StaticImageData } from "next/image";
 import selahIcon from "@/assets/apps/selah.png";
-import crescendoIcon from "@/assets/apps/crescendo.png";
+import crescendoIcon from "@/assets/apps/crescendo.jpg";
 
 export type Store = "App Store" | "Google Play";
 

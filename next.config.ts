@@ -1,12 +1,20 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Plain files only, so the site can be served by GitHub Pages
+  // (lipsumhq.github.io). `next build` writes it to out/.
+  output: "export",
+  images: {
+    // There's no server to resize images, so they're served as they are.
+    // Keep files in assets/ small: about 3x the size they're shown at.
+    unoptimized: true,
+  },
   experimental: {
     agentFeedback: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+  // cacheComponents and partialPrefetching are left off: they don't work
+  // with output: "export" yet (node_modules/next/dist/docs/app/guides/
+  // static-exports.md, "With Cache Components").
   turbopack: {
     rules: {
       "*.css": {

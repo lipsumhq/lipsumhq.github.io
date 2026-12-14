@@ -9,6 +9,8 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
+  // Where the site lives. Change this if Lipsum moves to its own domain.
+  metadataBase: new URL("https://lipsumhq.github.io"),
   title: {
     default: "Lipsum — Lips for the great I AM",
     template: "%s — Lipsum",
