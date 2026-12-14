@@ -1,5 +1,5 @@
 # Builds the site as plain files and publishes it to GitHub Pages
-# (https://lipsumhq.github.io) on every push to main.
+# (https://lipsum.fun) on every push to main.
 name: Deploy to GitHub Pages
 
 on:

@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   // Plain files only, so the site can be served by GitHub Pages
-  // (lipsumhq.github.io). `next build` writes it to out/.
+  // (https://lipsum.fun). `next build` writes it to out/.
   output: "export",
   images: {
     // There's no server to resize images, so they're served as they are.

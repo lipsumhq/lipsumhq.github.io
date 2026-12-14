@@ -3,7 +3,7 @@
 The website for Lipsum, an independent studio that designs, builds, and
 publishes apps. **Lips for the great I AM.**
 
-Live at **https://lipsumhq.github.io**.
+Live at **https://lipsum.fun**.
 
 ## Develop
 
@@ -35,9 +35,13 @@ GitHub Pages only serves files. So:
 - `cacheComponents` and `partialPrefetching` stay off. They don't support
   static export yet.
 
-**Custom domain:** to move off `lipsumhq.github.io`, set the domain in the
-repo's Settings → Pages, point DNS at GitHub Pages, and change `metadataBase`
-in `app/layout.tsx`.
+**Domain:** `lipsum.fun` is set as the custom domain in the repo's Settings →
+Pages (with Actions deploys there's no `CNAME` file), and `lipsumhq.github.io`
+and `www.lipsum.fun` redirect to it. DNS is on Cloudflare: four A and four AAAA
+records on `lipsum.fun` pointing at GitHub Pages, and `www` as a CNAME to
+`lipsumhq.github.io`. Keep them **DNS only** (grey cloud); with Cloudflare's
+proxy on, GitHub can't issue or renew the HTTPS certificate. If the domain
+changes, update `metadataBase` in `app/layout.tsx` too.
 
 ## Where things are
 
