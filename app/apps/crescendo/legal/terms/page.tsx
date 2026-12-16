@@ -12,7 +12,7 @@ const app = getApp("crescendo");
 export const metadata: Metadata = {
   title: "Crescendo Terms of Service",
   description:
-    "The terms for using Crescendo and Crescendo Pro, a practice journal for musicians.",
+    "The terms for using Crescendo, Crescendo Pro, and Crescendo Ultra, a practice journal for musicians.",
   alternates: { canonical: legalHref(app, "terms") },
 };
 
@@ -38,7 +38,8 @@ const sections: LegalSection[] = [
         Crescendo is a practice journal for musicians. It lets you organize the
         pieces you’re working on, record audio and video takes, write
         timestamped notes, attach YouTube reference videos, and track your
-        performances and setlists. Crescendo is a{" "}
+        performances and setlists. With Crescendo Ultra, it can also analyze
+        a take and answer questions about it. Crescendo is a{" "}
         <strong>local-first application</strong>: your content is stored on
         your own device, and we do not operate cloud servers that hold your
         recordings or notes.
@@ -63,6 +64,10 @@ const sections: LegalSection[] = [
             Attempt to gain unauthorized access to any part of the app or its
             services
           </li>
+          <li>
+            Automate, resell, or otherwise misuse recording analysis, or try to
+            get around its allowance
+          </li>
         </ul>
         <p>
           You are responsible for your use of the app and for the content you
@@ -79,42 +84,41 @@ const sections: LegalSection[] = [
         You retain full ownership of everything you create in Crescendo — your
         songs, takes, recordings, notes, performances, and setlists. Because
         Crescendo is local-first, this content stays on your device (and, if
-        you enable backup, in your own iCloud account). We do not claim any
-        license to your content and have no access to it. You are responsible
-        for ensuring you have the right to record and store any material you
-        capture.
+        you enable backup, in your own iCloud account). When you send a take or
+        a question for analysis, you let us and our service providers process
+        it only to produce your feedback, as described in our Privacy Policy;
+        we claim no other license to your content. You are responsible for
+        ensuring you have the right to record, store, and send for analysis
+        any material you capture.
       </p>
     ),
   },
   {
-    id: "crescendo-pro",
-    title: "Crescendo Pro, Subscriptions, and Purchases",
+    id: "memberships",
+    title: "Memberships, Subscriptions, and Purchases",
     body: (
       <>
-        <p>
-          Crescendo is free to use. <strong>Crescendo Pro</strong> unlocks
-          additional features (such as cloud backup, studio recording quality,
-          slow-down and A/B looping of your own takes, and unlimited
-          performances) and is offered as:
-        </p>
+        <p>Crescendo is free to use. Two memberships add to it:</p>
         <ul>
           <li>
-            An <strong>auto-renewable monthly subscription</strong>
+            <strong>Crescendo Pro</strong> unlocks additional features (such as
+            cloud backup, studio recording quality, slow-down and A/B looping
+            of your own takes, and unlimited performances). It is offered as an
+            auto-renewable monthly or annual subscription.
           </li>
           <li>
-            An <strong>auto-renewable annual subscription</strong>
-          </li>
-          <li>
-            A one-time <strong>lifetime</strong> purchase (non-consumable)
+            <strong>Crescendo Ultra</strong> includes everything in Pro, plus
+            recording analysis and questions with a monthly allowance (see{" "}
+            <a href="#recording-analysis">Recording Analysis</a>). It is offered
+            as an auto-renewable monthly subscription.
           </li>
         </ul>
         <p>The following terms apply to auto-renewable subscriptions:</p>
         <ul>
           <li>
-            A <strong>free trial</strong> is offered to new subscribers where
-            indicated at the point of purchase. If you begin a subscription that
-            includes a free trial, any unused portion of the trial is forfeited
-            when you purchase the subscription.
+            Where a <strong>free trial</strong> is offered at the point of
+            purchase, any unused portion of the trial is forfeited when you
+            purchase the subscription.
           </li>
           <li>
             Payment is charged to your App Store (or Google Play) account at
@@ -135,20 +139,82 @@ const sections: LegalSection[] = [
           </li>
         </ul>
         <p>
-          The <strong>lifetime</strong> purchase is a one-time, non-consumable
-          purchase with no recurring billing. All purchases are processed by
-          Apple’s App Store or Google Play Store and are subject to their terms
-          and refund policies — we do not process payments or refunds directly.
-          Purchase status is validated through RevenueCat as described in our
-          Privacy Policy. We may change the features included in Crescendo Pro,
-          or the price and availability of plans, on a going-forward basis.
+          Earlier versions of Crescendo offered a one-time{" "}
+          <strong>lifetime</strong> purchase of Crescendo Pro. It remains valid
+          for Crescendo Pro, with no recurring billing.
+        </p>
+        <p>
+          All purchases are processed by Apple’s App Store or Google Play Store
+          and are subject to their terms and refund policies — we do not process
+          payments or refunds directly. Purchase status is validated through
+          RevenueCat as described in our Privacy Policy. We may change the
+          features included in a membership, its allowance, or the price and
+          availability of plans, on a going-forward basis.
         </p>
       </>
     ),
   },
   {
+    id: "recording-analysis",
+    title: "Recording Analysis (Crescendo Ultra)",
+    body: (
+      <>
+        <p>
+          Crescendo Ultra can analyze a take and answer your questions about
+          it. Feedback is produced automatically by a third-party AI model from
+          your recording. It can be incomplete or wrong, it is not a
+          substitute for a qualified teacher, and it is not medical advice:
+          if singing or playing causes pain or strain, stop and see a
+          professional. Use your own judgment before acting on it.
+        </p>
+        <h3>Monthly Allowance</h3>
+        <ul>
+          <li>
+            Each analysis and each question uses part of your monthly allowance,
+            which the app shows as the percentage left. How much each one uses
+            depends on the work it takes, such as the length of the take.
+          </li>
+          <li>
+            The allowance renews each month on your subscription’s renewal day.
+            Unused allowance does not carry over.
+          </li>
+          <li>
+            An analysis or question uses allowance once it has been sent, even if
+            you close or leave the app before the answer arrives.
+          </li>
+          <li>
+            When the allowance runs out, analysis and questions pause until the
+            next month, unless you have Extra.
+          </li>
+        </ul>
+        <h3>Extra</h3>
+        <ul>
+          <li>
+            <strong>Extra</strong> is a one-time (consumable) purchase that adds
+            analysis allowance for Crescendo Ultra members.
+          </li>
+          <li>
+            Extra is used only after the month’s allowance runs out. It does
+            not expire or reset, and it stays with your Ultra subscription
+            across reinstalls and new devices.
+          </li>
+          <li>
+            Extra can be used only while you are a Crescendo Ultra member. If
+            your membership ends, any Extra left stays with your subscription
+            and can be used again if you resubscribe. Extra has no cash value
+            and cannot be transferred.
+          </li>
+          <li>
+            If a purchase of Extra is refunded, the Extra it added is removed,
+            to the extent it has not been used.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
     id: "cloud-backup",
-    title: "Cloud Backup (Crescendo Pro)",
+    title: "Cloud Backup (Crescendo Pro and Ultra)",
     body: (
       <p>
         If you enable backup, Crescendo stores backups of your data and media in{" "}
@@ -203,8 +269,8 @@ const sections: LegalSection[] = [
         Your use of the app is also governed by our{" "}
         <Link href={legalHref(app, "privacy")}>Privacy Policy</Link>. Your
         content is stored locally on your device and, optionally, in your own
-        iCloud account; we do not collect or store your practice content on our
-        servers.
+        iCloud account. A take or question you send for analysis passes through
+        our server to produce your feedback and is not stored there.
       </p>
     ),
   },
@@ -215,9 +281,10 @@ const sections: LegalSection[] = [
       <p>
         The app is provided “as is” and “as available” without warranties of
         any kind, express or implied. We do not guarantee that the app will be
-        error-free, uninterrupted, or meet your specific requirements, or that
-        recordings and backups will never be lost. You are responsible for
-        keeping copies of recordings that are important to you.
+        error-free, uninterrupted, or meet your specific requirements, that
+        recording analysis will be available at all times or its feedback
+        accurate, or that recordings and backups will never be lost. You are
+        responsible for keeping copies of recordings that are important to you.
       </p>
     ),
   },
@@ -277,7 +344,7 @@ export default function Page() {
     <LegalPage
       app={app}
       doc="terms"
-      effective="June 8, 2026"
+      effective="December 15, 2026"
       sections={sections}
     />
   );
