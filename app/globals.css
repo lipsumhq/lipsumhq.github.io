@@ -180,3 +180,54 @@ body {
   border-radius: 9999px;
   background: var(--fg);
 }
+
+/* ── Crescendo ─────────────────────────────────────────────────────
+   Crescendo's page wears the app's own colours: its espresso and cream
+   in dark, and the same pair turned over in light, cream paper under
+   espresso ink. The page marks itself with .crescendo and the colours
+   are set on <html>, so the header and the canvas change with it.
+   --accent is the emerald of the app icon, deeper on the paper so that
+   it still reads there.
+
+   This leans on the page leaving the document when the visitor does.
+   If Cache Components is ever turned on, Next.js keeps the last few
+   pages in the document, hidden, and this would have to skip those. */
+html:has(.crescendo) {
+  --bg: #faf6ef;
+  --fg: #14110e;
+  --muted: #6a5f53; /* 5.8:1 on the paper, 5.3:1 on --raise */
+  --line: #e7dfd2;
+  --raise: #f2ebe0;
+  --accent: #1f7a52; /* 4.9:1 on the paper */
+}
+
+@media (prefers-color-scheme: dark) {
+  html:has(.crescendo) {
+    --bg: #14110e;
+    --fg: #f3ece1;
+    --muted: #b4a795; /* 8:1 on the espresso */
+    --line: #2a2520;
+    --raise: #1b1714;
+    --accent: #41b27d; /* 7:1 on the espresso */
+  }
+}
+
+/* Links are underlined in the emerald. */
+.crescendo .legal-body a {
+  text-decoration-color: var(--accent);
+}
+
+/* The hairpin under the name opens from its point, once, on load. */
+@media (prefers-reduced-motion: no-preference) {
+  .hairpin {
+    animation: hairpin 1400ms cubic-bezier(0.4, 0, 0.2, 1) 320ms backwards;
+  }
+}
+@keyframes hairpin {
+  from {
+    clip-path: inset(-4px 100% -4px -4px);
+  }
+  to {
+    clip-path: inset(-4px);
+  }
+}

@@ -5,7 +5,7 @@ import {
   legalHref,
   type LegalSection,
 } from "@/components/legal/legal-page";
-import { getApp } from "@/lib/apps";
+import { getApp, getEmail } from "@/lib/apps";
 
 const app = getApp("crescendo");
 
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   alternates: { canonical: legalHref(app, "terms") },
 };
 
-const CONTACT = "jaycho1214@gmail.com";
+const CONTACT = getEmail(app);
 
 const sections: LegalSection[] = [
   {

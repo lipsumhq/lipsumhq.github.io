@@ -36,8 +36,9 @@ export function LegalPage({
   return (
     <article className="mx-auto max-w-6xl px-5 pt-14 pb-24 sm:px-8 sm:pt-20 sm:pb-32">
       <header>
+        {/* Back to the app's own page, or to the list of apps. */}
         <Link
-          href="/#apps"
+          href={app.page ?? "/#apps"}
           className="-ml-1 inline-flex items-center gap-3 rounded-full py-1 pr-4 pl-1 text-muted transition-colors hover:bg-raise hover:text-fg"
         >
           <Image

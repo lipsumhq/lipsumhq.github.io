@@ -48,10 +48,11 @@ changes, update `metadataBase` in `app/layout.tsx` too.
 | Path                                 | What it is                                            |
 | ------------------------------------ | ----------------------------------------------------- |
 | `app/page.tsx`                       | The homepage: hero and apps                           |
+| `app/apps/<app>/page.tsx`            | An app's own page (Crescendo has one)                 |
 | `app/apps/<app>/legal/{privacy,terms}` | Each app's privacy policy and terms of service       |
 | `lib/apps.ts`                        | The list of apps shown on the homepage                |
 | `assets/apps/`                       | App icons                                             |
-| `components/`                        | Logo mark, wordmark, header, app card, legal page     |
+| `components/`                        | Logo mark, wordmark, header, app card, legal page, Crescendo's figures |
 | `app/globals.css`                    | Colors (light and dark), motion, legal page text      |
 | `app/icon.svg`                       | The favicon                                           |
 | `brand/`                             | PNG exports of the logo, mark and app icons           |
@@ -65,6 +66,16 @@ changes, update `metadataBase` in `app/layout.tsx` too.
 
 The grid works for any number of apps. With an odd number, the first app gets
 the full-width card, so order matters a little.
+
+### An app's own page
+
+Crescendo's is `app/apps/crescendo/page.tsx`: what the app does, how to get
+help, and links to its legal pages. It is Crescendo's Support URL and Marketing
+URL on the App Store, as `https://lipsum.fun/apps/crescendo`. Leave off the
+trailing slash: GitHub Pages serves the page without it and a 404 with it.
+
+Set `page` on the app in `lib/apps.ts` and the homepage card and the legal
+pages link to it. `email` is the address the app's pages give for help.
 
 ### Add an app's legal pages
 
@@ -86,5 +97,8 @@ privacy/terms switch, numbered sections and the "On this page" list.
   resize its shapes.
 - **Shapes:** rounded corners and pills, echoing the bars.
 - **Motion:** subtle, and none at all for visitors who ask for reduced motion.
+- **App pages:** an app's own page may wear that app's colors and set its
+  titles in the app's typeface, as Crescendo's does (see "Crescendo" in
+  `app/globals.css`). The layout, body type, shapes and voice stay Lipsum's.
 - **Voice:** a warm, plain, neutral studio voice ("Lipsum…"). Joyful, never
   salesy. Faith is stated honestly and briefly, without preaching.

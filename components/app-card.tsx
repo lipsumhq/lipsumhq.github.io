@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { App } from "@/lib/apps";
 
 /*
@@ -17,15 +18,20 @@ export function AppCard({ app }: { app: App }) {
         height={64}
         className="size-16 rounded-[22.5%] outline outline-1 -outline-offset-1 outline-line @[34rem]:row-span-2"
       />
-      {app.website && (
-        <a
-          href={app.website}
-          className="group -mt-1.5 -mr-2 inline-flex h-9 items-center gap-1 self-start justify-self-end rounded-full px-3 text-sm text-muted transition-colors hover:bg-raise hover:text-fg active:bg-raise active:text-fg @[34rem]:-mt-0.5 @[34rem]:[grid-area:1/3]"
-        >
-          <span className="sr-only">{app.name} website: </span>
-          {new URL(app.website).host}
-          <ArrowUpRight />
-        </a>
+      {/* The corner holds one link: the app's page here, or else its site. */}
+      {app.page ? (
+        <Link href={app.page} className={CORNER_LINK}>
+          About<span className="sr-only"> {app.name}</span>
+          <ArrowRight />
+        </Link>
+      ) : (
+        app.website && (
+          <a href={app.website} className={CORNER_LINK}>
+            <span className="sr-only">{app.name} website: </span>
+            {new URL(app.website).host}
+            <ArrowUpRight />
+          </a>
+        )
       )}
       <h3 className="col-span-2 mt-6 text-2xl leading-tight font-medium tracking-[-0.02em] @[34rem]:mt-0.5 @[34rem]:[grid-area:1/2]">
         {app.name}
@@ -64,6 +70,9 @@ export function AppCard({ app }: { app: App }) {
   );
 }
 
+const CORNER_LINK =
+  "group -mt-1.5 -mr-2 inline-flex h-9 items-center gap-1 self-start justify-self-end rounded-full px-3 text-sm text-muted transition-colors hover:bg-raise hover:text-fg active:bg-raise active:text-fg @[34rem]:-mt-0.5 @[34rem]:[grid-area:1/3]";
+
 /** Leans a little further out while its link (a `group`) is hovered. */
 function ArrowUpRight({ className = "" }: { className?: string }) {
   return (
@@ -78,6 +87,24 @@ function ArrowUpRight({ className = "" }: { className?: string }) {
       aria-hidden
     >
       <path d="M5 11 11 5M6 5h5v5" />
+    </svg>
+  );
+}
+
+/** The same, for a link that stays on this site. */
+function ArrowRight() {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      className="size-3.5 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-0.5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <path d="M3 8h10M9 4l4 4-4 4" />
     </svg>
   );
 }

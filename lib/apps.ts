@@ -16,6 +16,13 @@ export type App = {
   links: { store: Store; href: string }[];
   /** The app's own site, if it has one. */
   website?: string;
+  /**
+   * The app's own page on this site, if it has one, e.g. "/apps/crescendo".
+   * The card links to it in the corner where `website` would go.
+   */
+  page?: string;
+  /** Where people write for help. */
+  email?: string;
 };
 
 // Add a new app by adding an entry. The grid suits one app or a dozen.
@@ -43,8 +50,11 @@ export const apps: App[] = [
     description:
       "A practice journal for musicians. Record take after take, and hear yourself grow.",
     icon: crescendoIcon,
-    // [App Store link] and [Google Play link] go here once Crescendo is live.
-    links: [],
+    links: [
+      { store: "App Store", href: "https://apps.apple.com/app/id6777970332" },
+    ],
+    page: "/apps/crescendo",
+    email: "jaycho1214@gmail.com",
   },
 ];
 
@@ -52,4 +62,10 @@ export function getApp(slug: string): App {
   const app = apps.find((a) => a.slug === slug);
   if (!app) throw new Error(`No app with slug "${slug}"`);
   return app;
+}
+
+/** The address an app's pages give for help. Throws if the app has none. */
+export function getEmail(app: App): string {
+  if (!app.email) throw new Error(`${app.name} has no email`);
+  return app.email;
 }
