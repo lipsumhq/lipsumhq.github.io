@@ -54,7 +54,7 @@ export const apps: App[] = [
       { store: "App Store", href: "https://apps.apple.com/app/id6777970332" },
     ],
     page: "/apps/crescendo",
-    email: "jaycho1214@gmail.com",
+    email: "support@lipsum.fun",
   },
 ];
 

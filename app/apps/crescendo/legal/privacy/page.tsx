@@ -408,7 +408,7 @@ export default function Page() {
     <LegalPage
       app={app}
       doc="privacy"
-      effective="December 15, 2026"
+      effective="December 16, 2026"
       sections={sections}
     />
   );
