@@ -167,6 +167,13 @@ const sections: LegalSection[] = [
           if singing or playing causes pain or strain, stop and see a
           professional. Use your own judgment before acting on it.
         </p>
+        <p>
+          By sending a take or a question for analysis, you agree that its
+          audio and the details listed in our{" "}
+          <Link href={legalHref(app, "privacy")}>Privacy Policy</Link> are sent to
+          that third-party AI model provider to produce your feedback. Nothing
+          is sent until you choose to analyze a take or ask a question.
+        </p>
         <h3>Monthly Allowance</h3>
         <ul>
           <li>
@@ -344,7 +351,7 @@ export default function Page() {
     <LegalPage
       app={app}
       doc="terms"
-      effective="December 15, 2026"
+      effective="December 16, 2026"
       sections={sections}
     />
   );
