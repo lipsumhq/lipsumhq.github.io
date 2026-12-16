@@ -3,7 +3,12 @@ import { Newsreader } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
-import { Loop, Pins, Takes } from "@/components/crescendo/figures";
+import {
+  Analysis,
+  Loop,
+  Pins,
+  Takes,
+} from "@/components/crescendo/figures";
 import {
   LEGAL_TITLES,
   legalHref,
@@ -217,10 +222,34 @@ const CAPABILITIES = [
   },
 ];
 
+// Analysis leads, across the full width; the other three share the row under
+// it. On a phone all four are one column, analysis still first.
 function WhatItDoes() {
   return (
     <Section id="what-it-does" title="What it does">
       <ul className="grid gap-x-8 gap-y-14 md:grid-cols-3 lg:gap-x-10">
+        <li className="md:col-span-3 md:border-b md:border-line md:pb-14">
+          {/* The whole take where there is room for it, its start where
+              there isn't: bars the same size as the figures below. */}
+          <Analysis className="w-full max-w-[22rem] md:hidden" />
+          <Analysis wide className="hidden w-full md:block" />
+          <div className="mt-6 max-w-[22rem] md:mt-8 md:grid md:max-w-none md:grid-cols-3 md:gap-x-8 lg:gap-x-10">
+            <h3 className="text-balance text-2xl leading-tight font-medium tracking-[-0.02em]">
+              Have a take analyzed by AI
+            </h3>
+            <div className="mt-3 md:col-span-2 md:mt-0.5">
+              <p className="text-pretty text-lg leading-snug text-muted">
+                Crescendo Ultra writes detailed feedback: what to fix, pinned
+                to the moments in the take, in the terms a teacher would use.
+                Then you can ask questions about any moment.
+              </p>
+              <p className="mt-3 text-pretty text-[0.9375rem] leading-normal text-muted">
+                Feedback is written automatically by a third-party AI model
+                from your recording.
+              </p>
+            </div>
+          </div>
+        </li>
         {CAPABILITIES.map(({ Figure, lead, rest }) => (
           <li key={lead}>
             <Figure className="w-full max-w-[22rem]" />

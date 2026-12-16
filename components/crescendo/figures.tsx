@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 
 /*
- * Three small figures for Crescendo's page, one for each thing the app does.
- * They share one language: a recording drawn as rounded bars, like the bars
- * of the Lipsum mark, with the app's emerald on the one part each figure is
- * about. Each sits beside a sentence that says the same thing, so they are
- * hidden from screen readers.
+ * The figures on Crescendo's page, one for each thing the app does. They
+ * share one language: a recording drawn as rounded bars, like the bars of
+ * the Lipsum mark, with the app's emerald on the one part each figure is
+ * about. Each sits beside words that say the same thing, so they are hidden
+ * from screen readers.
  */
 
 const W = 240;
@@ -18,15 +18,19 @@ const QUIET = "fill-fg/20";
 const ACCENT = "fill-(--accent)";
 
 function Figure({
+  width = W,
+  height = H,
   className,
   children,
 }: {
+  width?: number;
+  height?: number;
   className?: string;
   children: ReactNode;
 }) {
   return (
     <svg
-      viewBox={`0 0 ${W} ${H}`}
+      viewBox={`0 0 ${width} ${height}`}
       className={["h-auto", className].filter(Boolean).join(" ")}
       aria-hidden
     >
@@ -59,8 +63,95 @@ function Bar({
   );
 }
 
-// Loudness from 0 to 1. The first take wanders, the second settles, and the
-// third is one even swell: the same passage three times, getting better.
+// A made-up take, 98 bars long: five phrases that swell and fall. Loudness
+// runs from 0 to 1, here and in every list below.
+const TAKE = [
+  0.25, 0.55, 0.55, 0.65, 0.85, 0.9, 0.7, 1, 0.8, 0.8, 1, 0.7, 0.8, 0.65, 0.6,
+  0.75, 0.75, 0.65, 0.55, 0.2, 0.25, 0.35, 0.3, 0.7, 0.6, 0.65, 0.9, 0.95, 1,
+  0.95, 0.9, 0.85, 0.55, 0.55, 0.4, 0.45, 0.2, 0.15, 0.45, 0.4, 0.35, 0.5, 0.6,
+  0.6, 0.6, 0.8, 0.75, 0.7, 0.85, 0.85, 0.8, 0.85, 0.75, 0.7, 0.85, 0.8, 0.75,
+  0.65, 0.65, 0.45, 0.6, 0.35, 0.2, 0.35, 0.35, 0.3, 0.5, 0.55, 0.7, 0.8, 0.7,
+  0.75, 0.9, 0.75, 0.85, 1, 0.95, 0.75, 0.7, 0.65, 0.45, 0.35, 0.35, 0.15, 0.5,
+  0.6, 0.6, 0.6, 0.85, 0.75, 0.7, 0.8, 0.9, 0.7, 0.5, 0.5, 0.3, 0.4,
+];
+
+/** Feedback on the bars `from` to `to`; `lines` is how far each line runs. */
+type Finding = { from: number; to: number; lines: number[] };
+
+const FINDINGS: Finding[] = [
+  { from: 7, to: 11, lines: [92, 70, 80] },
+  { from: 39, to: 42, lines: [84, 96, 56] },
+  { from: 70, to: 75, lines: [96, 64, 84] },
+];
+/** For the narrow figure, which shows the first 30 bars of the take. */
+const FINDINGS_NARROW: Finding[] = [
+  { from: 3, to: 6, lines: [76, 58, 66] },
+  { from: 17, to: 21, lines: [72, 88, 50] },
+];
+
+/**
+ * A take with feedback on it: each passage to fix is bracketed, as a score
+ * brackets a passage, and what was written about it sits above. `wide` is
+ * the whole take, three times the width of the other figures, for where
+ * there is room; without it, the start of the take at their size.
+ */
+export function Analysis({
+  wide = false,
+  className,
+}: {
+  wide?: boolean;
+  className?: string;
+}) {
+  const take = wide ? TAKE : TAKE.slice(0, W / STEP);
+  const findings = wide ? FINDINGS : FINDINGS_NARROW;
+  const mid = 80;
+  const height = (v: number) => 6 + v * 50;
+  return (
+    <Figure width={take.length * STEP} height={110} className={className}>
+      {take.map((v, i) => (
+        <Bar
+          key={i}
+          x={2 + i * STEP}
+          mid={mid}
+          h={height(v)}
+          className={
+            findings.some((f) => i >= f.from && i <= f.to) ? ACCENT : QUIET
+          }
+        />
+      ))}
+      {findings.map(({ from, to, lines }) => {
+        const left = 1 + from * STEP;
+        const right = 3 + to * STEP + BAR;
+        return (
+          <g key={from}>
+            <path
+              d={`M${left} 44v-6H${right}v6`}
+              className="fill-none stroke-(--accent)"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {/* What to fix, then the detail under it. */}
+            {lines.map((w, n) => (
+              <rect
+                key={n}
+                x={left}
+                y={4 + n * 9}
+                width={w}
+                height="3"
+                rx="1.5"
+                className={n === 0 ? "fill-fg/70" : "fill-fg/30"}
+              />
+            ))}
+          </g>
+        );
+      })}
+    </Figure>
+  );
+}
+
+// The first take wanders, the second settles, and the third is one even
+// swell: the same passage three times, getting better.
 const TAKES = [
   [
     0.5, 0.9, 0.3, 0.7, 1, 0.25, 0.6, 0.35, 0.85, 0.2, 0.55, 0.95, 0.4, 0.3,
