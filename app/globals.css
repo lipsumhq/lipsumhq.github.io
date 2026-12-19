@@ -231,3 +231,58 @@ html:has(.crescendo) {
     clip-path: inset(-4px);
   }
 }
+
+/* ── Nudge ─────────────────────────────────────────────────────────
+   Nudge's page wears its Graphite palette: crisp neutral surfaces with
+   an olive-lime accent readable on white (--accent) and its electric
+   lime (--signal) for solid brand fills. In dark, both brighten to
+   the icon's lime against deep graphite. */
+html:has(.nudge) {
+  --bg: #ffffff;
+  --fg: #141416;
+  --muted: #5f6066; /* 6.3:1 on white */
+  --line: #e6e7eb;
+  --raise: #f5f6f8;
+  --accent: #4c5e00; /* 7.1:1 on white */
+  --signal: #c5e03b;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:has(.nudge) {
+    --bg: #0c0d0f;
+    --fg: #f4f4f6;
+    --muted: #a1a3ab; /* 7.7:1 on #0C0D0F */
+    --line: #23252a;
+    --raise: #15171b;
+    --accent: #c5e03b; /* 12.6:1 on #0C0D0F */
+    --signal: #c5e03b;
+  }
+}
+
+/* Links are underlined in Nudge's olive-lime / lime. */
+.nudge .legal-body a {
+  text-decoration-color: var(--accent);
+}
+
+/* The pill bar under the name slides open from the left, once, on load. */
+@media (prefers-reduced-motion: no-preference) {
+  .nudge-rule-bar {
+    transform-origin: 0% 50%;
+    animation: nudge-bar 1100ms cubic-bezier(0.22, 1, 0.36, 1) 300ms backwards;
+  }
+  .nudge-rule-dot {
+    transform-origin: 50% 50%;
+    animation: nudge-dot 550ms cubic-bezier(0.22, 1, 0.36, 1) 760ms backwards;
+  }
+}
+@keyframes nudge-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes nudge-dot {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+}

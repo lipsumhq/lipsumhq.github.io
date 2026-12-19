@@ -1,6 +1,7 @@
 import type { StaticImageData } from "next/image";
 import selahIcon from "@/assets/apps/selah.png";
 import crescendoIcon from "@/assets/apps/crescendo.jpg";
+import nudgeIcon from "@/assets/apps/nudge.png";
 
 export type Store = "App Store" | "Google Play";
 
@@ -54,6 +55,16 @@ export const apps: App[] = [
       { store: "App Store", href: "https://apps.apple.com/app/id6777970332" },
     ],
     page: "/apps/crescendo",
+    email: "support@lipsum.fun",
+  },
+  {
+    slug: "nudge",
+    name: "Nudge",
+    description:
+      "Turn plans from your AI assistant into interactive pages on your phone — with offline progress, tracking, and two-way sync.",
+    icon: nudgeIcon,
+    links: [],
+    page: "/apps/nudge",
     email: "support@lipsum.fun",
   },
 ];
