@@ -345,35 +345,79 @@ export function TwoWaySync({ className }: { className?: string }) {
   );
 }
 
-/** A quiet stack of plans topped by an arriving update notification pill. */
-export function PlanAlert({ className }: { className?: string }) {
+/** Dynamic Island capsule above a Home Screen widget and an arriving notification. */
+export function LiveSurfaces({ className }: { className?: string }) {
   return (
     <Figure className={className}>
-      {/* Arriving notification pill */}
+      {/* Dynamic Island capsule */}
+      <rect
+        x="44"
+        y="4"
+        width="152"
+        height="24"
+        rx="12"
+        fill="#141416"
+        className="stroke-fg/18"
+        strokeWidth="1.25"
+      />
+      {/* Mini lime Nudge mark */}
+      <rect x="55" y="13.5" width="9" height="5" rx="2.5" className="fill-(--signal)" />
+      <circle cx="67.5" cy="16" r="2.5" className="fill-(--signal)" />
+      {/* Active step bar */}
+      <rect x="78" y="13.5" width="66" height="5" rx="2.5" fill="#f4f4f6" fillOpacity="0.72" />
+      {/* Lime timer pill */}
+      <rect x="154" y="10" width="32" height="12" rx="6" className="fill-(--signal)" />
+      <rect x="162" y="14" width="16" height="4" rx="2" fill="#141416" />
+
+      {/* Home Screen Widget tile */}
       <rect
         x="2"
-        y="10"
-        width="236"
-        height="32"
-        rx="16"
+        y="38"
+        width="106"
+        height="54"
+        rx="14"
         className="fill-raise stroke-line"
         strokeWidth="1.5"
       />
-      {/* Mini Nudge mark inside the notification */}
-      <rect x="14" y="17" width="18" height="18" rx="5" className="fill-fg" />
-      <rect x="17" y="24" width="8.5" height="4" rx="2" className="fill-bg" />
-      <circle cx="28" cy="26" r="2" className="fill-bg" />
-      {/* Message lines */}
-      <rect x="42" y="19" width="112" height="5" rx="2.5" className="fill-fg" />
-      <rect x="42" y="28" width="154" height="4" rx="2" className="fill-fg/25" />
-      {/* Unread dot */}
-      <circle cx="222" cy="26" r="4" className="fill-(--accent)" />
+      <rect x="14" y="49" width="44" height="5" rx="2.5" className="fill-fg/75" />
+      <circle cx="94" cy="51.5" r="3.5" className="fill-(--accent)" />
+      {/* Done row */}
+      <circle cx="18" cy="66" r="4" className="fill-(--accent)" />
+      <path
+        d="M16.1 66.1l1.3 1.3 2.5-2.5"
+        className="fill-none stroke-bg"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <rect x="28" y="63.5" width="54" height="5" rx="2.5" className="fill-fg/22" />
+      {/* Next row */}
+      <circle cx="18" cy="80" r="4" className="fill-none stroke-fg/25" strokeWidth="1.4" />
+      <rect x="28" y="77.5" width="66" height="5" rx="2.5" className="fill-fg/55" />
 
-      {/* Existing plans underneath */}
-      <rect x="12" y="54" width="216" height="16" rx="8" className="fill-fg/8" />
-      <rect x="24" y="60" width="76" height="4" rx="2" className="fill-fg/25" />
-      <rect x="20" y="76" width="200" height="14" rx="7" className="fill-fg/5" />
-      <rect x="32" y="81" width="60" height="4" rx="2" className="fill-fg/15" />
+      {/* Notification pill */}
+      <rect
+        x="118"
+        y="38"
+        width="120"
+        height="32"
+        rx="14"
+        className="fill-raise stroke-line"
+        strokeWidth="1.5"
+      />
+      {/* Mini Nudge icon tile */}
+      <rect x="128" y="45" width="18" height="18" rx="5" className="fill-fg" />
+      <rect x="131" y="52" width="8.5" height="4" rx="2" className="fill-bg" />
+      <circle cx="142" cy="54" r="2" className="fill-bg" />
+      {/* Message lines */}
+      <rect x="153" y="47" width="52" height="5" rx="2.5" className="fill-fg" />
+      <rect x="153" y="56" width="62" height="4" rx="2" className="fill-fg/25" />
+      {/* Accent dot */}
+      <circle cx="226" cy="54" r="3.5" className="fill-(--accent)" />
+
+      {/* Quiet stacked echo */}
+      <rect x="126" y="76" width="104" height="16" rx="8" className="fill-fg/6" />
+      <rect x="138" y="82" width="46" height="4" rx="2" className="fill-fg/18" />
     </Figure>
   );
 }

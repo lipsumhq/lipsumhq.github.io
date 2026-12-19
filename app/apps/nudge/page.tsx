@@ -4,8 +4,8 @@ import Link from "next/link";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import {
   AssistantPlan,
+  LiveSurfaces,
   OfflineTrack,
-  PlanAlert,
   TwoWaySync,
 } from "@/components/nudge/figures";
 import {
@@ -194,18 +194,18 @@ function Section({
 const CAPABILITIES = [
   {
     Figure: OfflineTrack,
-    lead: "Check off steps and log progress offline.",
-    rest: "Reps, weight, timers, and custom trackers work right on your device.",
+    lead: "Track every step offline.",
+    rest: "Checklists, reps, timers, and custom logs work right on your device.",
+  },
+  {
+    Figure: LiveSurfaces,
+    lead: "Dynamic Island, widgets, and notifications.",
+    rest: "Keep your active step and timer in view, and hear the moment a plan arrives or updates.",
   },
   {
     Figure: TwoWaySync,
-    lead: "Syncs right back to your assistant.",
+    lead: "Syncs progress back to your assistant.",
     rest: "Your AI sees what you actually did and adapts what comes next.",
-  },
-  {
-    Figure: PlanAlert,
-    lead: "Know the moment a plan is ready.",
-    rest: "Push notifications alert you when an assistant creates or updates a plan.",
   },
 ];
 
@@ -224,20 +224,13 @@ function WhatItDoes() {
             </h3>
             <div className="mt-3 md:col-span-2 md:mt-0.5">
               <p className="text-pretty text-lg leading-snug text-muted">
-                Connect Claude, ChatGPT, or Gemini over MCP and turn any
-                conversation into an interactive plan page on your phone —
-                workouts, study sprints, routines, or trips.
+                Connect your AI assistant over MCP and turn any conversation
+                into an interactive plan on your phone — workouts, study
+                sprints, routines, or trips.
               </p>
               <p className="mt-3 text-pretty text-[0.9375rem] leading-normal text-muted">
-                Nothing is shared with an assistant until you authorize it. Each
-                plan runs in an isolated, non-persistent WebView with a strict
-                Content Security Policy that blocks direct API/fetch requests (
-                <code>connect-src &apos;none&apos;</code>), form submissions,
-                frames, workers, and external page navigation, while allowing
-                HTTPS images, media, stylesheets, fonts, and scripts from
-                approved public CDNs (<code>cdnjs.cloudflare.com</code>,{" "}
-                <code>cdn.jsdelivr.net</code>, <code>unpkg.com</code>) when
-                referenced by a plan page.
+                Nothing is shared with an assistant until you authorize it.
+                Every plan runs privately in an isolated sandbox on your device.
               </p>
             </div>
           </div>
@@ -284,9 +277,9 @@ function Support() {
             ]}
           />
           <p>
-            Tap + at the top right of Home, choose Claude, ChatGPT, or Gemini,
-            and follow the steps to authorize Nudge over OAuth. You can also
-            connect another assistant from Settings under Assistants.
+            Tap + at the top right of Home, pick your AI assistant, and follow
+            the steps to authorize Nudge over OAuth. You can also connect
+            another assistant from Settings under Assistants.
           </p>
         </Row>
 
