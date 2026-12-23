@@ -71,14 +71,23 @@ const sections: LegalSection[] = [
             For an analysis or a question, what it cost us to run and how much
             of the month’s allowance it used
           </li>
+          <li>
+            Crash and error reports, sent only while usage sharing is on in
+            Crescendo’s Settings (it is on by default), with technical details
+            such as the type of error, where in the app’s code it happened, and
+            the screens and actions that led up to it
+          </li>
         </ul>
         <p>
           These events carry no name or email address, and never the content
-          of your recordings, song titles, notes, feedback, or questions. If
-          you are a member, they are linked to the random purchase ID that
-          RevenueCat assigns to the app, so we can tell how members use it; we
-          cannot tell who you are from it. IP addresses are not stored with
-          your events.
+          of your recordings, song titles, notes, feedback, or questions. Crash
+          and error reports are meant to leave these out too: the app filters
+          error messages for details such as quoted names, file paths, and
+          email addresses, but the filter may not catch everything. If you are
+          a member, events and reports are linked to the random purchase ID
+          that RevenueCat assigns to the app, so we can tell how members use
+          it; we cannot tell who you are from it. IP addresses are not stored
+          with your events.
         </p>
         <h3>Purchases (RevenueCat)</h3>
         <p>
@@ -139,9 +148,9 @@ const sections: LegalSection[] = [
           your device, where it is stored. Our server does not keep the audio,
           the feedback, or your question; its logs record only technical
           details such as the take’s length, how long the request took, and
-          what it cost. The model provider processes the request under its own
-          terms and may keep it for a limited time, for example to prevent
-          abuse.
+          what it cost. The model provider processes the request with zero
+          data retention: it does not keep the recording, the clip, or your
+          question, and does not use them for training.
         </p>
       </>
     ),
@@ -274,8 +283,9 @@ const sections: LegalSection[] = [
         rows={[
           {
             service: "PostHog",
-            purpose: "Analytics and in-app feedback",
-            data: "Usage events, device info, feedback you send",
+            purpose: "Analytics, crash reports, and in-app feedback",
+            data:
+              "Usage events, crash and error reports, device info, feedback you send",
           },
           {
             service: "RevenueCat",
@@ -408,7 +418,7 @@ export default function Page() {
     <LegalPage
       app={app}
       doc="privacy"
-      effective="December 16, 2026"
+      effective="December 22, 2026"
       sections={sections}
     />
   );
