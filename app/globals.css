@@ -632,6 +632,12 @@ a.nudge-store:active {
 }
 
 /* Light and dark screenshots, switched with CSS alone. */
+.nudge-phone,
+.nudge-pad,
+.nudge-duo {
+  /* a dark screen until the picture is there */
+  background: #17161f;
+}
 .nudge-img-dark {
   display: none;
 }
