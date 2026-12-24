@@ -193,44 +193,79 @@ function Support() {
                   ]}
                 />
                 <p>
-                  Tap + at the top right of Home, pick your AI assistant, and
-                  follow the steps to authorize Nudge over OAuth. You can also
-                  connect another assistant from Settings under Assistants.
+                  Tap <strong>+</strong> at the top right of Home, pick your
+                  assistant (Claude, ChatGPT, Gemini, Grok, Muse, or Other),
+                  copy or share Nudge’s address, and follow the steps to sign in
+                  and allow access. You can open the guide again any time from{" "}
+                  <strong>More → Settings → Assistants → How to connect</strong>.
                 </p>
               </Row>
 
               <Row title="Turn on plan notifications">
-                <Route from="app" steps={["Settings", "Notifications"]} />
+                <Route
+                  from="app"
+                  steps={["More", "Settings", "Notifications"]}
+                />
                 <p>
-                  Tap <strong>Enable notifications</strong> (first time) or turn
-                  on <strong>Plan updates</strong> (once notifications are
-                  allowed) to hear whenever a connected assistant creates or
-                  updates a plan. If alerts were turned off earlier, re-enable
-                  notifications for Nudge in iOS Settings.
+                  Tap <strong>Enable notifications</strong> the first time, or
+                  turn on <strong>Plan updates</strong> once notifications are
+                  allowed, to hear when a connected assistant creates or updates
+                  a plan. If alerts were turned off earlier, tap{" "}
+                  <strong>Notifications off</strong> to open iOS Settings or
+                  Android settings and allow notifications for Nudge.
                 </p>
               </Row>
 
               <Row title="Disconnect an assistant">
-                <Route from="app" steps={["Settings", "Assistants"]} />
+                <Route from="app" steps={["More", "Settings", "Assistants"]} />
                 <p>
-                  Tap a connected assistant and choose Disconnect. Disconnecting
-                  immediately revokes the assistant’s OAuth consent and refresh
-                  token so it cannot renew access, and any already-issued
-                  short-lived access token expires within an hour.
+                  Tap a connected assistant and choose{" "}
+                  <strong>Disconnect</strong>. That immediately revokes the
+                  assistant’s OAuth consent and refresh token so it can’t renew
+                  access, and any short-lived access token already issued
+                  expires within an hour.
                 </p>
               </Row>
 
               <Row title="Delete your account">
                 <Route
                   from="app"
-                  steps={["Settings", "Account", "Delete account"]}
+                  steps={[
+                    "More",
+                    "Settings",
+                    "Account",
+                    "Delete account",
+                  ]}
                 />
                 <p>
-                  Deleting your account removes your plans, progress, tracked
-                  entries, push tokens, and assistant connections from our
-                  server, wipes local data on this device, and revokes Sign in
-                  with Apple (if you signed in with Apple). This can’t be
-                  undone.
+                  Tap <strong>Delete account</strong> and confirm. Deleting your
+                  account removes your plans, saved page data, progress, tracked
+                  entries, sessions, categories, push tokens, and assistant
+                  connections from our server, clears Nudge’s data on this
+                  device, and revokes Sign in with Apple if you signed in with
+                  Apple. This can’t be undone.
+                </p>
+              </Row>
+
+              <Row title="Add a widget">
+                <Route from="iphone" steps={["Home Screen", "Edit", "Add Widget", "Nudge"]} />
+                <p>
+                  Touch and hold the Home Screen, tap <strong>Edit → Add Widget</strong>,
+                  search for <strong>Nudge</strong>, and choose{" "}
+                  <strong>Plan</strong> or <strong>Today</strong>. By default,{" "}
+                  <strong>Plan</strong> shows <strong>What’s next</strong>; to
+                  pick one plan instead, touch and hold the widget and tap{" "}
+                  <strong>Edit Widget</strong>. You can also add{" "}
+                  <strong>Plan</strong> to your Lock Screen from{" "}
+                  <strong>Customise</strong>.
+                </p>
+                <Route from="android" steps={["Home screen", "Widgets", "Nudge"]} />
+                <p>
+                  Touch and hold the home screen, tap <strong>Widgets</strong>,
+                  find <strong>Nudge</strong>, and drag <strong>Plan</strong> or{" "}
+                  <strong>Today</strong> into place. Pick a specific plan or
+                  leave it on <strong>What’s next</strong>, and resize{" "}
+                  <strong>Plan</strong> to show a cover or steps you can tick.
                 </p>
               </Row>
             </div>
