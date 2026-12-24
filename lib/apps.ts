@@ -61,7 +61,7 @@ export const apps: App[] = [
     slug: "nudge",
     name: "Nudge",
     description:
-      "Interactive plans from your AI assistant. Track offline across Dynamic Island and widgets, with two-way sync.",
+      "Ask your AI assistant for a plan. It arrives with its own cover, ready to tick off.",
     icon: nudgeIcon,
     links: [],
     page: "/apps/nudge",
