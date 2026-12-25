@@ -71,9 +71,9 @@ const sections: LegalSection[] = [
             take was, whether an analysis finished)
           </li>
           <li>
-            Device type, OS version, and app version (and, on Android, basic
-            technical details PostHog adds automatically, such as screen size,
-            language, time zone, and mobile carrier)
+            Device type, OS version, and app version (along with basic technical
+            details PostHog adds automatically, such as screen size, language,
+            time zone, and network type — and, on Android, mobile carrier)
           </li>
           <li>
             For an analysis or a question, what it cost us to run and how much
