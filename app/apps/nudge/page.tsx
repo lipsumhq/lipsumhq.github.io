@@ -216,6 +216,19 @@ function Support() {
                 </p>
               </Row>
 
+              <Row title="Set when a plan comes up">
+                <Route from="app" steps={["Plan", "More", "When"]} />
+                <p>
+                  Open a plan, tap <strong>⋯ → When</strong>, and add days and
+                  times, a date, a saved place, a gap since you last opened it,
+                  or a calendar event, each with its own notification toggle.
+                  Saved places and calendar checks stay strictly on your phone.
+                  On Android, turning on arrival notifications for a saved place
+                  asks for background location so Nudge can notify you when you
+                  arrive even while the app is closed.
+                </p>
+              </Row>
+
               <Row title="Disconnect an assistant">
                 <Route from="app" steps={["More", "Settings", "Assistants"]} />
                 <p>

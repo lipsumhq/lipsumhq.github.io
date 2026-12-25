@@ -256,6 +256,42 @@ const sections: LegalSection[] = [
     ),
   },
   {
+    id: "on-device-location-and-calendar",
+    title: "On-Device Location and Calendar (Optional Triggers)",
+    body: (
+      <>
+        <p>
+          Inside any plan’s <strong>When</strong> screen, you can optionally set
+          a plan to come up when you are at a saved place or during a matching
+          calendar event. Both permissions are optional, asked only when you add
+          that trigger, and processed entirely on your device:
+        </p>
+        <ul>
+          <li>
+            <strong>Saved places (location):</strong> saved place names,
+            addresses, and coordinates are stored only in Nudge’s local database
+            on your device and are never uploaded to Nudge’s server or shared
+            with connected assistants. On iPhone, Nudge asks for location only
+            while using the app and never reads location in the background. On
+            Android, Nudge asks for location when you add a place; if you also
+            turn on arrival notifications for a place, Nudge explains first and
+            asks for background location so it can notify you when you arrive
+            even while the app is closed. You can revoke location permission at
+            any time in iOS Settings or Android settings.
+          </li>
+          <li>
+            <strong>Calendar events:</strong> if you add a calendar-event
+            trigger, Nudge asks for read-only calendar access to check matching
+            event times on your device. Calendar events and titles are never
+            uploaded to our server or shared with connected assistants. You can
+            revoke calendar access at any time in iOS Settings or Android
+            settings.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
     id: "information-we-do-not-collect",
     title: "Information We Do Not Collect",
     body: (
@@ -268,7 +304,11 @@ const sections: LegalSection[] = [
           Nudge does not run AI models on our server and does not read your
           assistant conversations outside the tool calls you authorize
         </li>
-        <li>We do not collect your location or GPS coordinates</li>
+        <li>
+          We do not collect, upload, or share your location, saved places, GPS
+          coordinates, or calendar events — optional place and calendar triggers
+          stay strictly on your device
+        </li>
       </ul>
     ),
   },
@@ -439,7 +479,7 @@ export default function Page() {
     <LegalPage
       app={app}
       doc="privacy"
-      effective="December 23, 2026"
+      effective="December 25, 2026"
       sections={sections}
     />
   );
