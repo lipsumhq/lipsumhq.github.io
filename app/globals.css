@@ -233,56 +233,481 @@ html:has(.crescendo) {
 }
 
 /* ── Nudge ─────────────────────────────────────────────────────────
-   Nudge's page wears its Graphite palette: crisp neutral surfaces with
-   an olive-lime accent readable on white (--accent) and its electric
-   lime (--signal) for solid brand fills. In dark, both brighten to
-   the icon's lime against deep graphite. */
+   Nudge's page wears its Covers palette: crisp neutral surfaces with
+   an indigo accent in light and sky blue in dark, matching the apps'
+   own design tokens. */
 html:has(.nudge) {
   --bg: #ffffff;
-  --fg: #141416;
-  --muted: #5f6066; /* 6.3:1 on white */
-  --line: #e6e7eb;
-  --raise: #f5f6f8;
-  --accent: #4c5e00; /* 7.1:1 on white */
-  --signal: #c5e03b;
+  --fg: #17161f;
+  --muted: #5f5e69;
+  --line: #e7e7ec;
+  --raise: #f3f3f6;
+  --accent: #2b41c2;
 }
 
 @media (prefers-color-scheme: dark) {
   html:has(.nudge) {
-    --bg: #0c0d0f;
-    --fg: #f4f4f6;
-    --muted: #a1a3ab; /* 7.7:1 on #0C0D0F */
-    --line: #23252a;
-    --raise: #15171b;
-    --accent: #c5e03b; /* 12.6:1 on #0C0D0F */
-    --signal: #c5e03b;
+    --bg: #0a0a0e;
+    --fg: #f3f3f6;
+    --muted: #a3a3b0;
+    --line: #292930;
+    --raise: #1a1a20;
+    --accent: #a9d6f5;
   }
 }
 
-/* Links are underlined in Nudge's olive-lime / lime. */
+/* Links are underlined in Nudge's accent. */
 .nudge .legal-body a {
   text-decoration-color: var(--accent);
 }
 
-/* The pill bar under the name slides open from the left, once, on load. */
-@media (prefers-reduced-motion: no-preference) {
-  .nudge-rule-bar {
-    transform-origin: 0% 50%;
-    animation: nudge-bar 1100ms cubic-bezier(0.22, 1, 0.36, 1) 300ms backwards;
-  }
-  .nudge-rule-dot {
-    transform-origin: 50% 50%;
-    animation: nudge-dot 550ms cubic-bezier(0.22, 1, 0.36, 1) 760ms backwards;
+.nudge-wrap {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+@media (min-width: 40rem) {
+  .nudge-wrap {
+    padding: 0 2rem;
   }
 }
-@keyframes nudge-bar {
-  from {
-    transform: scaleX(0);
+
+.nudge-hero h1,
+.nudge-cards h2,
+.nudge-how h2,
+.nudge-how h3,
+.nudge-support h2,
+.nudge-support h3 {
+  font-family: var(--font-schibsted), var(--font-sans);
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+/* Hero: the icon's four tiles, each turning over to a cover now and then. */
+.nudge-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.625rem;
+  perspective: 1600px;
+}
+.nudge-tile {
+  aspect-ratio: 1;
+}
+.nudge-turn {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: nudge-turn 16s cubic-bezier(0.55, 0, 0.12, 1)
+    calc(var(--i) * 2.2s + 1.2s) infinite backwards;
+}
+.nudge-face {
+  position: absolute;
+  inset: 0;
+  border-radius: min(clamp(1.75rem, 3.4vw, 2.75rem), 11vw);
+  overflow: hidden;
+  background: var(--g);
+  backface-visibility: hidden;
+}
+.nudge-face svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.nudge-face + .nudge-face {
+  transform: rotateY(180deg);
+}
+.nudge-face + .nudge-face svg {
+  width: 84%;
+  height: 84%;
+  margin: 8%;
+}
+@keyframes nudge-turn {
+  0% {
+    transform: rotateY(0);
+  }
+  5%,
+  45% {
+    transform: rotateY(180deg);
+  }
+  50%,
+  100% {
+    transform: rotateY(360deg);
   }
 }
-@keyframes nudge-dot {
-  from {
-    transform: scale(0);
-    opacity: 0;
+@media (prefers-reduced-motion: reduce) {
+  .nudge-turn {
+    animation: none;
+  }
+}
+@media (min-width: 48rem) {
+  .nudge-tiles {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.875rem;
+  }
+  .nudge-tile {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+.nudge-head {
+  padding: 2.25rem 0 4rem;
+}
+.nudge-head h1 {
+  font-size: min(clamp(5rem, 21vw, 13.5rem), 22vw);
+  line-height: 0.86;
+  letter-spacing: -0.065em;
+  margin-left: -0.04em;
+}
+.nudge-head > div {
+  margin-top: 1.75rem;
+  min-width: 0;
+}
+.nudge-head p {
+  font-size: clamp(1.25rem, 2.1vw, 1.625rem);
+  line-height: 1.35;
+  max-width: 23em;
+  text-wrap: pretty;
+}
+.nudge-stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-top: 1.5rem;
+}
+.nudge-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.5rem 1.375rem 0.5rem 1.125rem;
+  border-radius: 1.75rem;
+  background: var(--fg);
+  color: var(--bg);
+  text-decoration: none;
+  font-family: var(--font-schibsted), var(--font-sans);
+  font-weight: 700;
+  font-size: 1.1875rem;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  max-width: 100%;
+  transition: opacity 150ms;
+}
+a.nudge-store:hover {
+  opacity: 0.85;
+}
+a.nudge-store:active {
+  opacity: 0.7;
+}
+.nudge-store-soon {
+  background: var(--raise);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+.nudge-store svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+}
+.nudge-store small {
+  display: block;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+@media (min-width: 64rem) {
+  .nudge-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: end;
+    padding: 2.75rem 0 6rem;
+  }
+  .nudge-head h1 {
+    font-size: min(clamp(5rem, 21vw, 13.5rem), 17.5vw);
+  }
+  .nudge-head > div {
+    margin: 0 0 0.75rem;
+  }
+}
+
+/* What it does: big covers. */
+.nudge-cards {
+  display: grid;
+  gap: 0.875rem;
+}
+.nudge-card {
+  background: var(--g);
+  color: var(--i);
+  border-radius: min(2.25rem, 10vw);
+  overflow: hidden;
+  position: relative;
+  min-width: 0;
+  padding: min(2rem, 8.5vw) min(1.75rem, 7.2vw) 0;
+  display: flex;
+  flex-direction: column;
+}
+.nudge-card h2 {
+  font-size: min(clamp(2rem, 4vw, 3.25rem), 11vw);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  overflow-wrap: break-word;
+}
+.nudge-card p {
+  font-size: 1.125rem;
+  line-height: 1.42;
+  margin-top: 0.875rem;
+  max-width: 32em;
+  text-wrap: pretty;
+}
+.nudge-phone {
+  display: block;
+  width: min(72%, 19rem);
+  height: auto;
+  border-radius: min(2.75rem, 12vw);
+  box-shadow: 0 0 0 0.4rem #17161f;
+}
+.nudge-crop {
+  height: 23rem;
+  margin: 2.25rem auto 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.nudge-crop .nudge-phone {
+  flex: none;
+  margin-bottom: -2.6rem;
+}
+.nudge-crop.nudge-top {
+  align-items: flex-start;
+  padding-top: 0.4rem;
+}
+.nudge-crop.nudge-top .nudge-phone {
+  margin: 0;
+}
+.nudge-ask {
+  margin-top: 2.25rem;
+  position: relative;
+  height: 27rem;
+}
+.nudge-ask .nudge-phone {
+  position: absolute;
+  top: 4.75rem;
+  left: 0;
+  width: min(58%, 18rem);
+}
+.nudge-ask .nudge-two {
+  left: auto;
+  right: 0;
+  top: 8.5rem;
+}
+.nudge-say {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  top: 0;
+  background: #ffffff;
+  color: #17161f;
+  border-radius: 1.5rem 1.5rem 0.375rem 1.5rem;
+  padding: 0.875rem 1.125rem;
+  margin: 0 !important;
+  font-size: 1rem !important;
+  max-width: min(17rem, 100%) !important;
+}
+.nudge-big {
+  margin-top: 2.25rem;
+  position: relative;
+  padding-bottom: 0;
+}
+.nudge-pad {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1rem 1rem 0 0;
+  box-shadow: 0 0 0 0.4rem #17161f;
+}
+.nudge-duo {
+  display: block;
+  height: auto;
+}
+.nudge-half {
+  padding-bottom: min(2rem, 8.5vw);
+}
+.nudge-half h2 {
+  font-size: min(clamp(1.75rem, 3vw, 2.375rem), 10vw);
+}
+@media (min-width: 48rem) {
+  .nudge-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+  .nudge-card {
+    padding: 2.75rem 2.75rem 0;
+  }
+  .nudge-card.nudge-wide {
+    grid-column: 1 / -1;
+  }
+  .nudge-half {
+    padding-bottom: 2.75rem;
+  }
+}
+@media (min-width: 64rem) {
+  .nudge-card.nudge-wide:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 3rem;
+    padding-right: 3.25rem;
+  }
+  .nudge-card.nudge-wide:first-child .nudge-words {
+    align-self: end;
+    padding-bottom: 2.75rem;
+  }
+  .nudge-ask {
+    margin-top: 0;
+    height: 35rem;
+  }
+  .nudge-ask .nudge-phone {
+    width: min(17.5rem, 58%);
+    top: 5.5rem;
+  }
+  .nudge-ask .nudge-two {
+    top: 10rem;
+  }
+  .nudge-say {
+    right: auto;
+    left: min(5rem, 16%);
+    font-size: 1.125rem !important;
+    max-width: min(21rem, 84%) !important;
+  }
+  .nudge-card.nudge-wide:nth-child(4) .nudge-words {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: end;
+  }
+  .nudge-card.nudge-wide:nth-child(4) p {
+    margin: 0;
+  }
+  .nudge-big {
+    height: 31rem;
+    overflow: hidden;
+    padding: 0.4rem 0.4rem 0;
+  }
+  .nudge-pad {
+    width: 74%;
+  }
+  .nudge-duo {
+    position: absolute;
+    right: 0.4rem;
+    top: 7.5rem;
+    width: 44%;
+    border-radius: 2rem;
+    box-shadow: 0 0 0 0.4rem #17161f;
+  }
+}
+.nudge-card.nudge-hang {
+  padding-top: 0;
+  padding-bottom: min(2rem, 8.5vw);
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+.nudge-hang .nudge-crop {
+  margin: 0 auto 2.25rem;
+  height: 21.4rem;
+  padding-bottom: 0.4rem;
+}
+.nudge-hang .nudge-crop .nudge-phone {
+  margin: 0;
+}
+@media (min-width: 48rem) {
+  .nudge-card.nudge-hang {
+    padding-bottom: 2.75rem;
+    justify-content: space-between;
+  }
+  .nudge-hang .nudge-crop {
+    height: 23.4rem;
+  }
+}
+
+/* Light and dark screenshots, switched with CSS alone. */
+.nudge-phone,
+.nudge-pad,
+.nudge-duo {
+  /* a dark screen until the picture is there */
+  background: #17161f;
+}
+.nudge-img-dark {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  .nudge-img-light {
+    display: none;
+  }
+  .nudge-img-dark {
+    display: block;
+  }
+  .nudge-card {
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  }
+  .nudge-phone,
+  .nudge-pad,
+  .nudge-duo {
+    outline: 1px solid rgb(255 255 255 / 0.14);
+    outline-offset: -1px;
+    box-shadow:
+      0 0 0 0.4rem #17161f,
+      0 0 0 calc(0.4rem + 1px) rgb(255 255 255 / 0.14);
+  }
+}
+@media (max-width: 63.999rem) {
+  .nudge-duo {
+    display: none;
+  }
+}
+
+/* Connect your assistant. */
+.nudge-how {
+  padding: 6rem 0 5rem;
+}
+.nudge-how h2 {
+  font-size: min(clamp(2.25rem, 5vw, 3.75rem), 11vw);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.nudge-how ol {
+  list-style: none;
+  padding: 0;
+  margin-top: 2.25rem;
+  display: grid;
+  gap: 2rem;
+}
+.nudge-how h3 {
+  font-size: 1.4375rem;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  margin-top: 1rem;
+}
+.nudge-how p {
+  color: var(--muted);
+  margin-top: 0.5rem;
+  max-width: 24em;
+}
+.nudge-n {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1rem;
+  background: var(--fg);
+  color: var(--bg);
+  font-family: var(--font-schibsted), var(--font-sans);
+  font-weight: 800;
+  font-size: 1.375rem;
+}
+@media (min-width: 48rem) {
+  .nudge-how ol {
+    grid-template-columns: repeat(3, 1fr);
   }
 }

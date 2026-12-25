@@ -67,8 +67,8 @@ const sections: LegalSection[] = [
           on our servers or provide an AI assistant subscription. When you
           authorize an external assistant (such as Claude, ChatGPT, or Gemini)
           over OAuth, you direct Nudge to share, create, and update your plans,
-          progress, and tracked entries with that assistant according to your
-          requests.
+          saved page data, progress, and tracked entries with that assistant
+          according to your requests.
         </p>
         <p>
           Your use of any third-party AI assistant is governed by that
@@ -117,11 +117,11 @@ const sections: LegalSection[] = [
     title: "Your Content",
     body: (
       <p>
-        You retain full ownership of your plans, notes, checklists, categories,
-        and logged entries. You grant us a limited, non-exclusive
-        license solely to store, sync, render on your devices, and exchange your
-        content with the devices and OAuth-authorized assistants you choose to
-        connect. We claim no other rights to your content.
+        You retain full ownership of your plans, notes, checklists, saved page
+        data, categories, and logged entries. You grant us a limited,
+        non-exclusive license solely to store, sync, render on your devices, and
+        exchange your content with the devices and OAuth-authorized assistants
+        you choose to connect. We claim no other rights to your content.
       </p>
     ),
   },
@@ -132,13 +132,13 @@ const sections: LegalSection[] = [
       <>
         <p>
           Nudge includes a free tier. Where optional paid subscriptions (such as
-          Nudge Pro) are offered through the Apple App Store, the following
-          terms apply:
+          Nudge Pro) are offered through the Apple App Store or Google Play, the
+          following terms apply:
         </p>
         <ul>
           <li>
-            Payment is charged to your Apple Account at confirmation of
-            purchase.
+            Payment is charged to your Apple Account or Google Play account at
+            confirmation of purchase.
           </li>
           <li>
             Where a <strong>free trial</strong> is offered, any unused portion
@@ -152,12 +152,13 @@ const sections: LegalSection[] = [
           </li>
           <li>
             You can manage or cancel your subscription at any time in your App
-            Store account settings. Canceling stops future renewals; it does not
-            retroactively refund the current period.
+            Store or Google Play account settings. Canceling stops future
+            renewals; it does not retroactively refund the current period.
           </li>
           <li>
-            All App Store payments and refunds are handled by Apple under
-            Apple’s terms and refund policies.
+            All App Store and Google Play payments and refunds are handled by
+            Apple or Google under their respective store terms and refund
+            policies.
           </li>
         </ul>
         <p>
@@ -224,10 +225,11 @@ const sections: LegalSection[] = [
     body: (
       <p>
         You may stop using Nudge and delete your account at any time in{" "}
-        <strong>Nudge → Settings → Account → Delete account</strong>, which
-        removes your data from our server and revokes connected assistants. We
-        may suspend or terminate access to the service if you violate these
-        Terms or abuse the API, MCP server, or other users’ security.
+        <strong>Nudge → More → Settings → Account → Delete account</strong>,
+        which removes your data from our server and revokes connected
+        assistants. We may suspend or terminate access to the service if you
+        violate these Terms or abuse the API, MCP server, or other users’
+        security.
       </p>
     ),
   },
@@ -264,7 +266,7 @@ export default function Page() {
     <LegalPage
       app={app}
       doc="terms"
-      effective="December 18, 2026"
+      effective="December 23, 2026"
       sections={sections}
     />
   );
