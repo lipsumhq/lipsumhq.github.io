@@ -41,8 +41,10 @@ const sections: LegalSection[] = [
         performances and setlists. With Crescendo Ultra, it can also analyze
         a take and answer questions about it. Crescendo is a{" "}
         <strong>local-first application</strong>: your content is stored on
-        your own device, and we do not operate cloud servers that hold your
-        recordings or notes.
+        your own device, and we do not operate cloud storage for your practice
+        library or notes (see our{" "}
+        <Link href={legalHref(app, "privacy")}>Privacy Policy</Link> for how
+        optional AI feedback sharing works).
       </p>
     ),
   },
@@ -85,10 +87,14 @@ const sections: LegalSection[] = [
         songs, takes, recordings, notes, performances, and setlists. Because
         Crescendo is local-first, this content stays on your device (and, if
         you enable backup, in your own iCloud account on iOS or Google Drive on
-        Android). When you send a take or
-        a question for analysis, you let us and our service providers process
-        it only to produce your feedback, as described in our Privacy Policy;
-        we claim no other license to your content. You are responsible for
+        Android). When you send a take or a question for analysis — or
+        explicitly choose to share a specific take — you let us and our service
+        providers process it to produce your feedback and, unless you turn off
+        “Help improve AI feedback” in Settings (or when you choose to share an
+        individual take), to evaluate and improve AI feedback quality via
+        PostHog (LLM Analytics), as described in our{" "}
+        <Link href={legalHref(app, "privacy")}>Privacy Policy</Link>; we claim
+        no other license to your content. You are responsible for
         ensuring you have the right to record, store, and send for analysis
         any material you capture.
       </p>
@@ -172,10 +178,14 @@ const sections: LegalSection[] = [
           By sending a take or a question for analysis, you agree that its
           audio and the details listed in our{" "}
           <Link href={legalHref(app, "privacy")}>Privacy Policy</Link> are sent to
-          that third-party AI model provider to produce your feedback. Nothing
-          is sent until you choose to analyze a take or ask a question. On
-          Android, you can report offensive or misleading feedback or answers
-          directly inside the app (or email us on either platform).
+          that third-party AI model provider (OpenAI, via Cloudflare AI Gateway,
+          with storage and model training disabled) to produce your feedback —
+          and, unless you turn off “Help improve AI feedback” in Settings (or
+          when you explicitly share a specific take), also to PostHog (LLM
+          Analytics) to evaluate and improve AI feedback quality. Nothing is
+          sent until you choose to analyze a take, ask a question, or share a
+          take. On Android, you can report offensive or misleading feedback or
+          answers directly inside the app (or email us on either platform).
         </p>
         <h3>Monthly Allowance</h3>
         <ul>
@@ -282,8 +292,13 @@ const sections: LegalSection[] = [
         <Link href={legalHref(app, "privacy")}>Privacy Policy</Link>. Your
         content is stored locally on your device and, optionally, in your own
         iCloud or Google Drive account. A take or question you send for analysis
-        passes through
-        our server to produce your feedback and is not stored there.
+        passes through our server to OpenAI (which does not store it or use it
+        for training) and is not stored in our server’s own database; when “Help
+        improve AI feedback” is turned on — or when you explicitly share a
+        specific take — the recording (or clip), context, and AI feedback are
+        also sent to PostHog (LLM Analytics) to evaluate and improve AI feedback
+        quality, as described in our{" "}
+        <Link href={legalHref(app, "privacy")}>Privacy Policy</Link>.
       </p>
     ),
   },
