@@ -173,9 +173,9 @@ const sections: LegalSection[] = [
           audio and the details listed in our{" "}
           <Link href={legalHref(app, "privacy")}>Privacy Policy</Link> are sent to
           that third-party AI model provider to produce your feedback. Nothing
-          is sent until you choose to analyze a take or ask a question. You can
-          report offensive or misleading feedback or answers directly inside the
-          app.
+          is sent until you choose to analyze a take or ask a question. On
+          Android, you can report offensive or misleading feedback or answers
+          directly inside the app (or email us on either platform).
         </p>
         <h3>Monthly Allowance</h3>
         <ul>

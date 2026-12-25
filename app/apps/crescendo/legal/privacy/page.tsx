@@ -82,10 +82,10 @@ const sections: LegalSection[] = [
           <li>
             Crash and error reports, with technical details such as the type of
             error, where in the app’s code it happened, and the screens and
-            actions that led up to it. On iOS, these are sent only while usage
-            sharing is on in Crescendo’s Settings (it is on by default); on
-            Android, there is currently no in-app switch to turn off anonymous
-            usage analytics or crash reporting
+            actions that led up to it. Crescendo currently has no in-app switch
+            on iOS or Android to turn off anonymous usage analytics or crash
+            reporting (if you turned usage sharing off in an earlier iOS
+            version, that choice is still respected)
           </li>
         </ul>
         <p>
@@ -128,12 +128,12 @@ const sections: LegalSection[] = [
         </p>
         <h3>Reports on AI Answers</h3>
         <p>
-          When you report AI-written feedback or an answer from inside the app,
-          we receive what you are reporting (feedback or an answer) and the
-          reason you chose. The AI text itself is included only if you switch on
-          including it; your recording is never sent. Reports are delivered
-          through PostHog under a separate request and are not linked to your
-          other activity.
+          When you report AI-written feedback or an answer from inside the app
+          (currently available on Android), we receive what you are reporting
+          (feedback or an answer) and the reason you chose. The AI text itself
+          is included only if you switch on including it; your recording is
+          never sent. Reports are delivered through PostHog under a separate
+          request and are not linked to your other activity.
         </p>
       </>
     ),
@@ -270,9 +270,10 @@ const sections: LegalSection[] = [
         To protect the analysis service from misuse, the app uses Apple’s App
         Attest (on iOS) and Google Play Integrity (on Android) to verify that
         requests come from a genuine copy of Crescendo. On Android, each
-        analysis and usage request sends a Play Integrity token (with a random
-        install ID kept only on your device) so Google can confirm that the app
-        and device are genuine. Neither check identifies you personally.
+        analysis and usage request sends a Play Integrity token and a random
+        per-install ID (excluded from backups) so our server and Google can
+        confirm that the app and device are genuine. Neither check identifies
+        you personally.
       </p>
     ),
   },
@@ -364,7 +365,7 @@ const sections: LegalSection[] = [
             purpose:
               "Google Drive backup, Play Integrity, location names (Android), Google Play Billing",
             data:
-              "Managed by Google; backups stay in Drive’s hidden app folder, without reading your email address",
+              "Managed by Google; backups stay in Drive’s hidden app folder, and Crescendo never reads your email address or other Drive files",
           },
           {
             service: "YouTube / Google",
@@ -399,9 +400,10 @@ const sections: LegalSection[] = [
           You can use Crescendo without ever sending a recording for analysis.
           Delete takes, songs, or the app itself to remove data stored on your
           device, and turn off location, microphone, and (on iOS) camera access
-          in your device settings at any time. On iOS, you can also turn off
-          usage sharing in Crescendo’s Settings; Android currently has no in-app
-          switch for anonymous usage analytics or crash reporting.
+          in your device settings at any time. Crescendo currently has no in-app
+          switch on iOS or Android to turn off anonymous usage analytics or
+          crash reporting (if you turned usage sharing off in an earlier iOS
+          version, that choice is still respected).
         </p>
         <p>
           To delete cloud backups, remove them in your iCloud settings (on iOS)
