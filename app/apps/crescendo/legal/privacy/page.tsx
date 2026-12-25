@@ -25,8 +25,10 @@ const sections: LegalSection[] = [
     body: (
       <p>
         Crescendo (“we,” “our,” or “the app”) is a practice journal for
-        musicians developed by Jaeyoung Cho. This Privacy Policy explains what
-        information the app handles, where it goes, and the choices you have.
+        musicians developed by Jaeyoung Cho. It is available on iOS (through
+        Apple’s App Store) and on Android (through Google Play), and no account
+        is required to use it. This Privacy Policy explains what information the
+        app handles, where it goes, and the choices you have.
       </p>
     ),
   },
@@ -42,11 +44,13 @@ const sections: LegalSection[] = [
           recordings are saved as files on your device.
         </p>
         <p>
-          We run a small server for recording analysis and for keeping track of
-          your membership’s monthly allowance. It does not store your
-          recordings, your feedback, or your questions. What it does keep is
-          described under{" "}
-          <a href="#information-we-collect">Information We Collect</a>.
+          We run a small server (<code>crescendo-api.lipsum.fun</code>, hosted
+          on Vercel) for recording analysis and for keeping track of your
+          membership’s monthly allowance. It does not store your recordings,
+          your feedback, or your questions. What it does keep is described under{" "}
+          <a href="#information-we-collect">Information We Collect</a>. On
+          Android, the system’s built-in cloud backup covers only your app
+          settings, not your database or recordings.
         </p>
       </>
     ),
@@ -66,26 +70,33 @@ const sections: LegalSection[] = [
             App usage events (e.g., features used, screens viewed, how long a
             take was, whether an analysis finished)
           </li>
-          <li>Device type, OS version, and app version</li>
+          <li>
+            Device type, OS version, and app version (and, on Android, basic
+            technical details PostHog adds automatically, such as screen size,
+            language, time zone, and mobile carrier)
+          </li>
           <li>
             For an analysis or a question, what it cost us to run and how much
             of the month’s allowance it used
           </li>
           <li>
-            Crash and error reports, sent only while usage sharing is on in
-            Crescendo’s Settings (it is on by default), with technical details
-            such as the type of error, where in the app’s code it happened, and
-            the screens and actions that led up to it
+            Crash and error reports, with technical details such as the type of
+            error, where in the app’s code it happened, and the screens and
+            actions that led up to it. On iOS, these are sent only while usage
+            sharing is on in Crescendo’s Settings (it is on by default); on
+            Android, there is currently no in-app switch to turn off anonymous
+            usage analytics or crash reporting
           </li>
         </ul>
         <p>
           These events carry no name or email address, and never the content
           of your recordings, song titles, notes, feedback, or questions. Crash
-          and error reports are meant to leave these out too: the app filters
-          error messages for details such as quoted names, file paths, and
-          email addresses, but the filter may not catch everything. If you are
-          a member, events and reports are linked to the random purchase ID
-          that RevenueCat assigns to the app, so we can tell how members use
+          and error reports are meant to leave these out too: on iOS, the app
+          filters error messages for details such as quoted names, file paths,
+          and email addresses, though the filter may not catch everything; on
+          Android, error messages are blanked before they leave your device. If
+          you are a member, events and reports are linked to the random purchase
+          ID that RevenueCat assigns to the app, so we can tell how members use
           it; we cannot tell who you are from it. IP addresses are not stored
           with your events.
         </p>
@@ -94,10 +105,11 @@ const sections: LegalSection[] = [
           We use RevenueCat to validate purchases of Crescendo Pro, Crescendo
           Ultra, and Extra. RevenueCat processes a random purchase ID and
           transaction data (such as the product, price, and dates) to verify
-          your purchase with Apple or Google. It does not receive your name,
-          email, or payment details. RevenueCat also sends us purchase events
-          (such as a purchase, renewal, cancellation, or refund, and the
-          revenue from it) through our analytics, under the same random ID.
+          your purchase with Apple’s App Store (on iOS) or Google Play Billing
+          (on Android). It does not receive your name, email, or payment
+          details. RevenueCat also sends us purchase events (such as a purchase,
+          renewal, cancellation, or refund, and the revenue from it) through our
+          analytics, under the same random ID.
         </p>
         <h3>Membership Allowance</h3>
         <p>
@@ -110,8 +122,17 @@ const sections: LegalSection[] = [
         <h3>Feedback You Send</h3>
         <p>
           When you send feedback from the app, we receive your message, its
-          category, and your app version and device model. It is delivered
-          through PostHog without your email address and is not linked to your
+          category, and your app version, OS version, and device model. It is
+          delivered through PostHog without your email address and is not linked
+          to your other activity.
+        </p>
+        <h3>Reports on AI Answers</h3>
+        <p>
+          When you report AI-written feedback or an answer from inside the app,
+          we receive what you are reporting (feedback or an answer) and the
+          reason you chose. The AI text itself is included only if you switch on
+          including it; your recording is never sent. Reports are delivered
+          through PostHog under a separate request and are not linked to your
           other activity.
         </p>
       </>
@@ -133,24 +154,28 @@ const sections: LegalSection[] = [
             around it
           </li>
           <li>
-            The song’s title and artist, its instrument and accompaniment, and
-            the note on the take
+            The song’s title and artist or composer, its instrument and
+            accompaniment, and the note on the take
           </li>
           <li>
             For a question: your question, the take’s earlier feedback, and the
             questions and answers before it
           </li>
-          <li>The random purchase ID, to count it against your allowance</li>
+          <li>
+            The random purchase ID (to count it against your allowance), along
+            with the take’s length and the app’s language
+          </li>
         </ul>
         <p>
-          Our server passes this to a third-party AI model provider, through
-          Cloudflare, to produce the feedback, and sends the result back to
-          your device, where it is stored. Our server does not keep the audio,
-          the feedback, or your question; its logs record only technical
-          details such as the take’s length, how long the request took, and
-          what it cost. The model provider processes the request with zero
-          data retention: it does not keep the recording, the clip, or your
-          question, and does not use them for training.
+          Our server (<code>crescendo-api.lipsum.fun</code>, hosted on Vercel)
+          passes this through Cloudflare AI Gateway (with logging turned off) to
+          OpenAI, our third-party AI model provider, to produce the feedback,
+          and sends the result back to your device, where it is stored. Our
+          server does not keep the audio, the feedback, or your question; its
+          logs record only technical details such as the take’s length, how long
+          the request took, and what it cost. The model provider processes the
+          request with zero data retention: it does not keep the recording, the
+          clip, or your question, and does not use them for training.
         </p>
       </>
     ),
@@ -183,12 +208,14 @@ const sections: LegalSection[] = [
     title: "Recordings, Camera, and Microphone",
     body: (
       <p>
-        Crescendo uses your microphone to record audio takes and your camera to
-        record video takes. Recordings are captured and stored on your device.
-        A recording leaves your device only when you send it for analysis, when
-        you back it up to your own iCloud account, or when you share or export
-        it yourself. You can grant or revoke camera and microphone access at
-        any time in your device settings.
+        Crescendo uses your microphone to record audio takes. On iOS, it also
+        uses your camera to record video takes; on Android, video takes are
+        filmed using your phone’s own camera app. Recordings are captured and
+        stored on your device. A recording leaves your device only when you send
+        it for analysis, when you back it up to your own iCloud account (on iOS)
+        or Google Drive (on Android), or when you share or export it yourself.
+        You can grant or revoke microphone (and, on iOS, camera) access at any
+        time in your device settings.
       </p>
     ),
   },
@@ -198,12 +225,13 @@ const sections: LegalSection[] = [
     body: (
       <p>
         If you turn on “Name takes by location,” Crescendo uses your
-        approximate location when you record to name the take after the
-        neighbourhood, never a street or a business. Apple’s geocoding service
-        turns the location into that name; the name is stored with the take on
-        your device, and we never receive your location. The app asks before
-        using location, and you can turn it off in Crescendo’s Settings or in
-        your device settings.
+        approximate (coarse) location — never precise GPS — when you record to
+        name the take after the neighbourhood, never a street or a business.
+        Apple’s geocoding service (on iOS) or Android’s system geocoding service
+        (on Android) turns the location into that name; the name is stored with
+        the take on your device, and we never receive your location. The app
+        asks before using location, and you can turn it off in Crescendo’s
+        Settings or in your device settings.
       </p>
     ),
   },
@@ -211,15 +239,27 @@ const sections: LegalSection[] = [
     id: "cloud-backup",
     title: "Cloud Backup (Crescendo Pro)",
     body: (
-      <p>
-        If you are a member and enable backup, Crescendo creates backups of
-        your data and media in{" "}
-        <strong>your own personal iCloud account</strong> (on iOS). This
-        storage belongs to you — your backups are kept within your Apple
-        account, and we have no access to them and cannot read their contents.
-        Restoring an existing backup is always available, even without an
-        active subscription, so you are never locked out of your own data.
-      </p>
+      <>
+        <p>
+          If you are a member and enable backup, Crescendo creates backups of
+          your data and media in{" "}
+          <strong>your own personal iCloud account</strong> (on iOS) or{" "}
+          <strong>your own Google Drive</strong> (on Android). This storage
+          belongs to you — we have no access to your backups and cannot read
+          their contents.
+        </p>
+        <p>
+          On Android, backups are stored only in Google Drive’s hidden,
+          app-specific folder (<code>drive.appdata</code>). Crescendo never
+          accesses your other Drive files and never reads or receives your
+          Google email address. Disconnecting Crescendo in your Google Drive
+          settings deletes those backups.
+        </p>
+        <p>
+          Restoring an existing backup is always available, even without an
+          active subscription, so you are never locked out of your own data.
+        </p>
+      </>
     ),
   },
   {
@@ -228,8 +268,11 @@ const sections: LegalSection[] = [
     body: (
       <p>
         To protect the analysis service from misuse, the app uses Apple’s App
-        Attest to show our server that requests come from a genuine copy of
-        Crescendo. This does not identify you.
+        Attest (on iOS) and Google Play Integrity (on Android) to verify that
+        requests come from a genuine copy of Crescendo. On Android, each
+        analysis and usage request sends a Play Integrity token (with a random
+        install ID kept only on your device) so Google can confirm that the app
+        and device are genuine. Neither check identifies you personally.
       </p>
     ),
   },
@@ -258,9 +301,10 @@ const sections: LegalSection[] = [
     body: (
       <p>
         Crescendo can send local notifications to remind you to practice on the
-        days and times you choose. These notifications, and the app’s widgets
-        and Live Activities, are produced entirely on-device. No notification
-        data is sent to external servers.
+        days and times you choose. These notifications, along with the app’s
+        widgets (and Live Activities on iOS, or playback, recording, and Quick
+        Settings controls on Android), are produced entirely on-device. No
+        notification data is sent to external servers.
       </p>
     ),
   },
@@ -269,9 +313,9 @@ const sections: LegalSection[] = [
     title: "In-App Purchases",
     body: (
       <p>
-        Purchases are processed by Apple’s App Store or Google Play Store. We
-        never see or store your payment details. Purchase validation is handled
-        by RevenueCat as described above.
+        Purchases are processed by Apple’s App Store (on iOS) or Google Play
+        Billing (on Android). We never see or store your payment details.
+        Purchase validation is handled by RevenueCat as described above.
       </p>
     ),
   },
@@ -283,9 +327,10 @@ const sections: LegalSection[] = [
         rows={[
           {
             service: "PostHog",
-            purpose: "Analytics, crash reports, and in-app feedback",
+            purpose:
+              "Analytics, crash reports, in-app feedback, and AI answer reports",
             data:
-              "Usage events, crash and error reports, device info, feedback you send",
+              "Usage events, crash and error reports, device info, feedback you send, AI answer reports",
           },
           {
             service: "RevenueCat",
@@ -294,7 +339,7 @@ const sections: LegalSection[] = [
           },
           {
             service: "Vercel",
-            purpose: "Hosts our server",
+            purpose: "Hosts our server (crescendo-api.lipsum.fun)",
             data: "Analysis requests in transit; technical logs",
           },
           {
@@ -303,15 +348,23 @@ const sections: LegalSection[] = [
             data: "Random purchase ID, transactions, allowance used",
           },
           {
-            service: "Cloudflare and an AI model provider",
+            service: "Cloudflare AI Gateway and OpenAI",
             purpose: "Recording analysis and questions",
-            data: "The take or clip, song details, your question",
+            data:
+              "The take or clip, song details, take note, your question (zero data retention)",
           },
           {
             service: "Apple",
             purpose:
-              "iCloud backup, App Attest, location names, App Store purchases",
+              "iCloud backup, App Attest, location names (iOS), App Store purchases",
             data: "Managed by Apple; backups are in your own iCloud account",
+          },
+          {
+            service: "Google",
+            purpose:
+              "Google Drive backup, Play Integrity, location names (Android), Google Play Billing",
+            data:
+              "Managed by Google; backups stay in Drive’s hidden app folder, without reading your email address",
           },
           {
             service: "YouTube / Google",
@@ -328,7 +381,9 @@ const sections: LegalSection[] = [
     body: (
       <p>
         Your practice content stays on your device until you delete it or the
-        app. Membership and allowance records are kept while your membership is
+        app. Any backups you turn on stay in your own iCloud or Google Drive
+        account until you delete them (or disconnect Crescendo in Google Drive).
+        Membership and allowance records are kept while your membership is
         active and afterwards for as long as we need them for accounting,
         refunds, and our legal obligations. Analytics events are kept only as
         long as they help us run and improve the app.
@@ -341,17 +396,26 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          You can use Crescendo without ever sending a recording for analysis,
-          and you can turn off location, camera, and microphone access in your
-          device settings at any time.
+          You can use Crescendo without ever sending a recording for analysis.
+          Delete takes, songs, or the app itself to remove data stored on your
+          device, and turn off location, microphone, and (on iOS) camera access
+          in your device settings at any time. On iOS, you can also turn off
+          usage sharing in Crescendo’s Settings; Android currently has no in-app
+          switch for anonymous usage analytics or crash reporting.
         </p>
         <p>
-          You can ask us to access, correct, or delete the information linked to
-          your purchase ID, or to stop collecting analytics from your copy of
-          the app, by emailing{" "}
-          <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. Depending on where you
-          live, you may have further rights under laws such as the GDPR or the
-          CCPA; we will honor them.
+          To delete cloud backups, remove them in your iCloud settings (on iOS)
+          or disconnect Crescendo in your Google Drive settings (on Android).
+        </p>
+        <p>
+          For inquiries about deleting or accessing server, billing, or
+          analytics records linked to your purchase ID — or to ask us to stop
+          collecting analytics from your copy of the app — email{" "}
+          <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. Please include your
+          RevenueCat purchase ID or store order ID if you have one, because the
+          app’s Support ID alone does not look up records in those services.
+          Depending on where you live, you may have further rights under laws
+          such as the GDPR or the CCPA; we will honor them.
         </p>
       </>
     ),
@@ -383,11 +447,11 @@ const sections: LegalSection[] = [
     body: (
       <p>
         Your content stays on your device (and, if you enable backup, in your
-        own iCloud account), protected by your device’s and your Apple
-        account’s security. Everything the app sends to our server and to the
-        services above travels over encrypted connections, and access to our
-        server and database is restricted. We recommend keeping your device and
-        operating system up to date.
+        own iCloud or Google Drive account), protected by your device’s and your
+        Apple or Google account’s security. Everything the app sends to our
+        server and to the services above travels over encrypted connections, and
+        access to our server and database is restricted. We recommend keeping
+        your device and operating system up to date.
       </p>
     ),
   },
@@ -418,7 +482,7 @@ export default function Page() {
     <LegalPage
       app={app}
       doc="privacy"
-      effective="December 22, 2026"
+      effective="December 25, 2026"
       sections={sections}
     />
   );

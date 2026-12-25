@@ -84,7 +84,8 @@ const sections: LegalSection[] = [
         You retain full ownership of everything you create in Crescendo — your
         songs, takes, recordings, notes, performances, and setlists. Because
         Crescendo is local-first, this content stays on your device (and, if
-        you enable backup, in your own iCloud account). When you send a take or
+        you enable backup, in your own iCloud account on iOS or Google Drive on
+        Android). When you send a take or
         a question for analysis, you let us and our service providers process
         it only to produce your feedback, as described in our Privacy Policy;
         we claim no other license to your content. You are responsible for
@@ -172,7 +173,9 @@ const sections: LegalSection[] = [
           audio and the details listed in our{" "}
           <Link href={legalHref(app, "privacy")}>Privacy Policy</Link> are sent to
           that third-party AI model provider to produce your feedback. Nothing
-          is sent until you choose to analyze a take or ask a question.
+          is sent until you choose to analyze a take or ask a question. You can
+          report offensive or misleading feedback or answers directly inside the
+          app.
         </p>
         <h3>Monthly Allowance</h3>
         <ul>
@@ -225,13 +228,15 @@ const sections: LegalSection[] = [
     body: (
       <p>
         If you enable backup, Crescendo stores backups of your data and media in{" "}
-        <strong>your own personal iCloud account</strong>. That storage belongs
-        to you, and we cannot access or read its contents. Restoring an
-        existing backup is always available, even without an active
-        subscription, so you are never locked out of your own data. You are
-        responsible for maintaining sufficient storage in your own account, and
-        we are not responsible for backups that fail due to insufficient
-        storage, account issues, or platform outages outside our control.
+        <strong>your own personal iCloud account</strong> (on iOS) or{" "}
+        <strong>your own Google Drive</strong> (on Android, in the app’s hidden{" "}
+        <code>drive.appdata</code> folder). That storage belongs to you, and we
+        cannot access or read its contents. Restoring an existing backup is
+        always available, even without an active subscription, so you are never
+        locked out of your own data. You are responsible for maintaining
+        sufficient storage in your own account, and we are not responsible for
+        backups that fail due to insufficient storage, account issues, or
+        platform outages outside our control.
       </p>
     ),
   },
@@ -276,7 +281,8 @@ const sections: LegalSection[] = [
         Your use of the app is also governed by our{" "}
         <Link href={legalHref(app, "privacy")}>Privacy Policy</Link>. Your
         content is stored locally on your device and, optionally, in your own
-        iCloud account. A take or question you send for analysis passes through
+        iCloud or Google Drive account. A take or question you send for analysis
+        passes through
         our server to produce your feedback and is not stored there.
       </p>
     ),
@@ -351,7 +357,7 @@ export default function Page() {
     <LegalPage
       app={app}
       doc="terms"
-      effective="December 16, 2026"
+      effective="December 25, 2026"
       sections={sections}
     />
   );
