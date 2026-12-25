@@ -76,6 +76,10 @@ const sections: LegalSection[] = [
             time zone, and network type — and, on Android, mobile carrier)
           </li>
           <li>
+            Approximate location (country, region, and city) derived by PostHog
+            from your device’s IP address
+          </li>
+          <li>
             For an analysis or a question, what it cost us to run and how much
             of the month’s allowance it used
           </li>
@@ -97,8 +101,10 @@ const sections: LegalSection[] = [
           Android, error messages are blanked before they leave your device. If
           you are a member, events and reports are linked to the random purchase
           ID that RevenueCat assigns to the app, so we can tell how members use
-          it; we cannot tell who you are from it. IP addresses are not stored
-          with your events.
+          it; we cannot tell who you are from it. For analytics on iOS and
+          Android, PostHog uses your device’s IP address transiently to derive
+          approximate location (country, region, and city) and discards the raw
+          IP address; raw IP addresses are not stored with your events.
         </p>
         <h3>Purchases (RevenueCat)</h3>
         <p>
@@ -194,7 +200,11 @@ const sections: LegalSection[] = [
           except a take or clip you send for analysis, which our server passes
           on and does not keep
         </li>
-        <li>We do not receive your location</li>
+        <li>
+          We do not receive your precise location (analytics receives only
+          approximate country, region, and city derived transiently from your IP
+          address, and the raw IP address is discarded)
+        </li>
         <li>
           We do not track you across other companies’ apps or websites, and we
           do not use your data for advertising
@@ -223,16 +233,25 @@ const sections: LegalSection[] = [
     id: "location",
     title: "Location",
     body: (
-      <p>
-        If you turn on “Name takes by location,” Crescendo uses your
-        approximate (coarse) location — never precise GPS — when you record to
-        name the take after the neighbourhood, never a street or a business.
-        Apple’s geocoding service (on iOS) or Android’s system geocoding service
-        (on Android) turns the location into that name; the name is stored with
-        the take on your device, and we never receive your location. The app
-        asks before using location, and you can turn it off in Crescendo’s
-        Settings or in your device settings.
-      </p>
+      <>
+        <p>
+          If you turn on “Name takes by location,” Crescendo uses your
+          approximate (coarse) location — never precise GPS — when you record
+          to name the take after the neighbourhood, never a street or a
+          business. Apple’s geocoding service (on iOS) or Android’s system
+          geocoding service (on Android) turns the location into that name; the
+          name is stored with the take on your device, and we never receive that
+          location. The app asks before using location, and you can turn it off
+          in Crescendo’s Settings or in your device settings.
+        </p>
+        <p>
+          Separately, for analytics on iOS and Android, PostHog uses your
+          device’s IP address transiently to derive approximate location
+          (country, region, and city) and discards the raw IP address, as
+          described under{" "}
+          <a href="#information-we-collect">Information We Collect</a>.
+        </p>
+      </>
     ),
   },
   {
@@ -331,7 +350,7 @@ const sections: LegalSection[] = [
             purpose:
               "Analytics, crash reports, in-app feedback, and AI answer reports",
             data:
-              "Usage events, crash and error reports, device info, feedback you send, AI answer reports",
+              "Usage events, crash and error reports, device info, approximate location (country, region, and city derived from IP; raw IP discarded), feedback you send, AI answer reports",
           },
           {
             service: "RevenueCat",
