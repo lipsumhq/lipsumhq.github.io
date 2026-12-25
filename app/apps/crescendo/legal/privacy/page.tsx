@@ -45,12 +45,19 @@ const sections: LegalSection[] = [
         </p>
         <p>
           We run a small server (<code>crescendo-api.lipsum.fun</code>, hosted
-          on Vercel) for recording analysis and for keeping track of your
-          membership’s monthly allowance. It does not store your recordings,
-          your feedback, or your questions. What it does keep is described under{" "}
-          <a href="#information-we-collect">Information We Collect</a>. On
-          Android, the system’s built-in cloud backup covers only your app
-          settings, not your database or recordings.
+          on Vercel) for recording analysis, optional AI feedback sharing, and
+          keeping track of your membership’s monthly allowance. Our server does
+          not store your recordings, your feedback, or your questions in its own
+          database — what it does keep is described under{" "}
+          <a href="#information-we-collect">Information We Collect</a>. When{" "}
+          <strong>“Help improve AI feedback”</strong> is turned on (enabled by
+          default and toggleable anytime in Settings), or when you explicitly
+          choose to share a specific take while it is off, our server also sends
+          the recording (or clip), song details, take note, questions, and
+          AI-generated feedback to PostHog (LLM Analytics / AI Observability) to
+          help us evaluate and improve AI feedback quality. On Android, the
+          system’s built-in cloud backup covers only your app settings, not your
+          database or recordings.
         </p>
       </>
     ),
@@ -93,18 +100,62 @@ const sections: LegalSection[] = [
           </li>
         </ul>
         <p>
-          These events carry no name or email address, and never the content
-          of your recordings, song titles, notes, feedback, or questions. Crash
-          and error reports are meant to leave these out too: on iOS, the app
-          filters error messages for details such as quoted names, file paths,
-          and email addresses, though the filter may not catch everything; on
-          Android, error messages are blanked before they leave your device. If
-          you are a member, events and reports are linked to the random purchase
-          ID that RevenueCat assigns to the app, so we can tell how members use
-          it; we cannot tell who you are from it. For analytics on iOS and
-          Android, PostHog uses your device’s IP address transiently to derive
-          approximate location (country, region, and city) and discards the raw
-          IP address; raw IP addresses are not stored with your events.
+          These standard usage analytics and crash reporting events carry no
+          name or email address, and never the content of your recordings, song
+          titles, notes, feedback, or questions. Crash and error reports are
+          meant to leave these out too: on iOS, the app filters error messages
+          for details such as quoted names, file paths, and email addresses,
+          though the filter may not catch everything; on Android, error messages
+          are blanked before they leave your device. If you are a member, events
+          and reports are linked to the random purchase ID that RevenueCat
+          assigns to the app, so we can tell how members use it; we cannot tell
+          who you are from it. For analytics on iOS and Android, PostHog uses
+          your device’s IP address transiently to derive approximate location
+          (country, region, and city) and discards the raw IP address; raw IP
+          addresses are not stored with your events.
+        </p>
+        <h3>Improving AI Feedback (PostHog LLM Analytics)</h3>
+        <p>
+          When <strong>“Help improve AI feedback”</strong> is turned on (enabled
+          by default, shown on the AI consent prompt before your first analysis,
+          and toggleable anytime in Settings) — or when you explicitly choose to
+          share a specific take while that setting is off — Crescendo also sends
+          the following to{" "}
+          <strong>PostHog (LLM Analytics / AI Observability)</strong> so we can
+          evaluate and improve AI feedback quality:
+        </p>
+        <ul>
+          <li>
+            The take’s audio recording (or, for a question about one moment, the
+            short clip sent with that question), unless the payload exceeds
+            PostHog’s size limit, in which case the audio is omitted and only the
+            text context and feedback are sent
+          </li>
+          <li>
+            The song’s title and artist or composer, its instrument and
+            accompaniment, and the note on the take
+          </li>
+          <li>
+            For a question or a shared take with follow-up messages: your
+            questions and the earlier questions and answers in that thread
+          </li>
+          <li>
+            The AI-generated feedback or answer (or, if a request fails,
+            sanitized error details)
+          </li>
+          <li>
+            Technical metadata such as the model used, token counts, latency,
+            cost, audio length, app version, and platform (and, when usage
+            sharing is on and a purchase ID is present, the random RevenueCat
+            purchase ID; otherwise a random identifier)
+          </li>
+        </ul>
+        <p>
+          Older versions of Crescendo that did not include this setting do not
+          send recordings or AI feedback to PostHog LLM Analytics. You can turn{" "}
+          <strong>“Help improve AI feedback”</strong> off at any time in
+          Settings, as described under{" "}
+          <a href="#your-choices">Your Choices and Rights</a>.
         </p>
         <h3>Purchases (RevenueCat)</h3>
         <p>
@@ -137,9 +188,9 @@ const sections: LegalSection[] = [
           When you report AI-written feedback or an answer from inside the app
           (currently available on Android), we receive what you are reporting
           (feedback or an answer) and the reason you chose. The AI text itself
-          is included only if you switch on including it; your recording is
-          never sent. Reports are delivered through PostHog under a separate
-          request and are not linked to your other activity.
+          is included only if you switch on including it; for these reports,
+          your recording is not sent. Reports are delivered through PostHog
+          under a separate request and are not linked to your other activity.
         </p>
       </>
     ),
@@ -173,15 +224,31 @@ const sections: LegalSection[] = [
           </li>
         </ul>
         <p>
-          Our server (<code>crescendo-api.lipsum.fun</code>, hosted on Vercel)
-          passes this through Cloudflare AI Gateway (with logging turned off) to
-          OpenAI, our third-party AI model provider, to produce the feedback,
-          and sends the result back to your device, where it is stored. Our
-          server does not keep the audio, the feedback, or your question; its
+          <strong>OpenAI (via Cloudflare AI Gateway):</strong> Our server (
+          <code>crescendo-api.lipsum.fun</code>, hosted on Vercel) passes this
+          request through Cloudflare AI Gateway (with payload logging disabled and
+          zero-data-retention gateway headers) to OpenAI, our third-party AI
+          model provider, with storage and model training disabled (
+          <code>store: false</code>). OpenAI does not store your recordings,
+          clips, or questions, and does not use them to train OpenAI models. Our
+          server returns the result to your device, where it is stored, and does
+          not keep your audio, feedback, or questions in its own database; its
           logs record only technical details such as the take’s length, how long
-          the request took, and what it cost. The model provider processes the
-          request with zero data retention: it does not keep the recording, the
-          clip, or your question, and does not use them for training.
+          the request took, and what it cost.
+        </p>
+        <p>
+          <strong>Improving AI Feedback (PostHog LLM Analytics):</strong>{" "}
+          Separately from OpenAI, when{" "}
+          <strong>“Help improve AI feedback”</strong> is turned on (enabled by
+          default, shown on the AI consent prompt before your first analysis,
+          and toggleable anytime in Settings) — or when you explicitly choose to
+          share a specific take while that setting is off (either for that
+          request or from an existing feedback result) — our server also sends
+          the recording (or clip), song details, take note, questions and
+          earlier thread messages, and the AI-generated feedback (or sanitized
+          error details if a request fails) to{" "}
+          <strong>PostHog (LLM Analytics / AI Observability)</strong> so we can
+          evaluate and improve AI feedback quality.
         </p>
       </>
     ),
@@ -197,8 +264,12 @@ const sections: LegalSection[] = [
         </li>
         <li>
           We do not receive your recordings, takes, notes, or practice content,
-          except a take or clip you send for analysis, which our server passes
-          on and does not keep
+          except when you send a take or clip for AI feedback or explicitly
+          choose to share a specific take. Our server does not keep them in its
+          own database, and OpenAI does not store them or use them for training;
+          however, when “Help improve AI feedback” is turned on (or when you
+          share a specific take while it is off), they are sent to PostHog (LLM
+          Analytics) so we can evaluate and improve AI feedback quality
         </li>
         <li>
           We do not receive your precise location (analytics receives only
@@ -222,8 +293,11 @@ const sections: LegalSection[] = [
         uses your camera to record video takes; on Android, video takes are
         filmed using your phone’s own camera app. Recordings are captured and
         stored on your device. A recording leaves your device only when you send
-        it for analysis, when you back it up to your own iCloud account (on iOS)
-        or Google Drive (on Android), or when you share or export it yourself.
+        it for analysis or questions (and, if “Help improve AI feedback” is
+        turned on, to PostHog LLM Analytics alongside the context and AI
+        feedback), when you explicitly share a specific take to help improve AI
+        feedback, when you back it up to your own iCloud account (on iOS) or
+        Google Drive (on Android), or when you share or export it yourself.
         You can grant or revoke microphone (and, on iOS, camera) access at any
         time in your device settings.
       </p>
@@ -286,7 +360,8 @@ const sections: LegalSection[] = [
     title: "App Integrity",
     body: (
       <p>
-        To protect the analysis service from misuse, the app uses Apple’s App
+        To protect the analysis and feedback-sharing service from misuse, the
+        app uses Apple’s App
         Attest (on iOS) and Google Play Integrity (on Android) to verify that
         requests come from a genuine copy of Crescendo. On Android, each
         analysis and usage request sends a Play Integrity token and a random
@@ -348,9 +423,9 @@ const sections: LegalSection[] = [
           {
             service: "PostHog",
             purpose:
-              "Analytics, crash reports, in-app feedback, and AI answer reports",
+              "Analytics, crash reports, in-app feedback, AI answer reports, and LLM Analytics / AI Observability (when enabled or shared per take)",
             data:
-              "Usage events, crash and error reports, device info, approximate location (country, region, and city derived from IP; raw IP discarded), feedback you send, AI answer reports",
+              "Usage events, crash and error reports, device info, approximate location (country, region, and city derived from IP; raw IP discarded), feedback you send, AI answer reports; and, when “Help improve AI feedback” is on or you share a specific take, the recording or clip, song details, take note, questions, and AI-generated feedback",
           },
           {
             service: "RevenueCat",
@@ -360,7 +435,8 @@ const sections: LegalSection[] = [
           {
             service: "Vercel",
             purpose: "Hosts our server (crescendo-api.lipsum.fun)",
-            data: "Analysis requests in transit; technical logs",
+            data:
+              "Analysis, question, and optional AI feedback sharing requests in transit; technical logs",
           },
           {
             service: "Neon",
@@ -371,7 +447,7 @@ const sections: LegalSection[] = [
             service: "Cloudflare AI Gateway and OpenAI",
             purpose: "Recording analysis and questions",
             data:
-              "The take or clip, song details, take note, your question (zero data retention)",
+              "The take or clip, song details, take note, your question (processed with store: false, payload logging off, and zero-data-retention gateway headers; not stored or used for training by OpenAI)",
           },
           {
             service: "Apple",
@@ -405,8 +481,10 @@ const sections: LegalSection[] = [
         account until you delete them (or disconnect Crescendo in Google Drive).
         Membership and allowance records are kept while your membership is
         active and afterwards for as long as we need them for accounting,
-        refunds, and our legal obligations. Analytics events are kept only as
-        long as they help us run and improve the app.
+        refunds, and our legal obligations. Analytics events, as well as any
+        recordings, context, and AI-generated feedback shared with PostHog (LLM
+        Analytics) to help improve AI feedback, are kept to help us evaluate,
+        run, and improve the app, or until you request deletion.
       </p>
     ),
   },
@@ -419,9 +497,18 @@ const sections: LegalSection[] = [
           You can use Crescendo without ever sending a recording for analysis.
           Delete takes, songs, or the app itself to remove data stored on your
           device, and turn off location, microphone, and (on iOS) camera access
-          in your device settings at any time. Crescendo currently has no in-app
-          switch on iOS or Android to turn off anonymous usage analytics or
-          crash reporting (if you turned usage sharing off in an earlier iOS
+          in your device settings at any time.
+        </p>
+        <p>
+          You can turn <strong>“Help improve AI feedback”</strong> off or back
+          on at any time — both on the AI consent prompt before your first
+          analysis and anytime later in Settings. When it is turned off,
+          Crescendo stops sending your recordings and AI feedback to PostHog LLM
+          Analytics for future analyses and questions, though you can still
+          optionally choose to share individual takes if you wish. Turning this
+          setting off does not turn off anonymous usage analytics or crash
+          reporting: Crescendo currently has no in-app switch on iOS or Android
+          to turn those off (if you turned usage sharing off in an earlier iOS
           version, that choice is still respected).
         </p>
         <p>
@@ -429,10 +516,11 @@ const sections: LegalSection[] = [
           or disconnect Crescendo in your Google Drive settings (on Android).
         </p>
         <p>
-          For inquiries about deleting or accessing server, billing, or
-          analytics records linked to your purchase ID — or to ask us to stop
-          collecting analytics from your copy of the app — email{" "}
-          <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. Please include your
+          To request deletion of shared recordings or AI feedback sent to
+          PostHog (LLM Analytics) — or for inquiries about deleting or accessing
+          server, billing, or analytics records linked to your purchase ID, or
+          asking us to stop collecting analytics from your copy of the app —
+          email <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. Please include your
           RevenueCat purchase ID or store order ID if you have one, because the
           app’s Support ID alone does not look up records in those services.
           Depending on where you live, you may have further rights under laws
