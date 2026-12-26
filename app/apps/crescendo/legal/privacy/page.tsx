@@ -116,11 +116,11 @@ const sections: LegalSection[] = [
         </p>
         <h3>Improving AI Feedback (PostHog LLM Analytics)</h3>
         <p>
-          When <strong>“Help improve AI feedback”</strong> is turned on (enabled
-          by default, shown on the AI consent prompt before your first analysis,
-          and toggleable anytime in Settings) — or when you explicitly choose to
-          share a specific take while that setting is off — Crescendo also sends
-          the following to{" "}
+          When <strong>“Help improve AI feedback”</strong> is turned on (it is
+          enabled by default, disclosed on the AI consent prompt before first
+          use, and can be turned off or on anytime in Settings) — or when you
+          explicitly choose to share a specific take while that setting is off —
+          Crescendo also sends the following to{" "}
           <strong>PostHog (LLM Analytics / AI Observability)</strong> so we can
           evaluate and improve AI feedback quality:
         </p>
@@ -239,11 +239,12 @@ const sections: LegalSection[] = [
         <p>
           <strong>Improving AI Feedback (PostHog LLM Analytics):</strong>{" "}
           Separately from OpenAI, when{" "}
-          <strong>“Help improve AI feedback”</strong> is turned on (enabled by
-          default, shown on the AI consent prompt before your first analysis,
-          and toggleable anytime in Settings) — or when you explicitly choose to
-          share a specific take while that setting is off (either for that
-          request or from an existing feedback result) — our server also sends
+          <strong>“Help improve AI feedback”</strong> is turned on (it is
+          enabled by default, disclosed on the AI consent prompt before first
+          use, and can be turned off or on anytime in Settings) — or when you
+          explicitly choose to share a specific take while that setting is off
+          (either for that request or from an existing feedback result) — our
+          server also sends
           the recording (or clip), song details, take note, questions and
           earlier thread messages, and the AI-generated feedback (or sanitized
           error details if a request fails) to{" "}
@@ -500,16 +501,16 @@ const sections: LegalSection[] = [
           in your device settings at any time.
         </p>
         <p>
-          You can turn <strong>“Help improve AI feedback”</strong> off or back
-          on at any time — both on the AI consent prompt before your first
-          analysis and anytime later in Settings. When it is turned off,
-          Crescendo stops sending your recordings and AI feedback to PostHog LLM
-          Analytics for future analyses and questions, though you can still
-          optionally choose to share individual takes if you wish. Turning this
-          setting off does not turn off anonymous usage analytics or crash
-          reporting: Crescendo currently has no in-app switch on iOS or Android
-          to turn those off (if you turned usage sharing off in an earlier iOS
-          version, that choice is still respected).
+          <strong>“Help improve AI feedback”</strong> is disclosed on the AI
+          consent prompt before first use and can be turned off or on anytime in
+          Settings. When it is turned off, Crescendo stops sending your
+          recordings and AI feedback to PostHog LLM Analytics for future
+          analyses and questions, though you can still optionally choose to
+          share individual takes if you wish. Turning this setting off does not
+          turn off anonymous usage analytics or crash reporting: Crescendo
+          currently has no in-app switch on iOS or Android to turn those off
+          (if you turned usage sharing off in an earlier iOS version, that
+          choice is still respected).
         </p>
         <p>
           To delete cloud backups, remove them in your iCloud settings (on iOS)
