@@ -71,8 +71,9 @@ the full-width card, so order matters a little.
 
 Crescendo's is `app/apps/crescendo/page.tsx`: what the app does, how to get
 help, and links to its legal pages. It is Crescendo's Support URL and Marketing
-URL on the App Store, as `https://lipsum.fun/apps/crescendo`. Leave off the
-trailing slash: GitHub Pages serves the page without it and a 404 with it.
+URL on the App Store, as `https://lipsum.fun/apps/crescendo`. (`trailingSlash:
+true` in `next.config.ts` emits `<route>/index.html`, so GitHub Pages serves
+URLs with a trailing slash and redirects the slashless form to it.)
 
 Set `page` on the app in `lib/apps.ts` and the homepage card and the legal
 pages link to it. `email` is the address the app's pages give for help.
