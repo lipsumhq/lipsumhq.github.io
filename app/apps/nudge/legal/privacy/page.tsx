@@ -10,7 +10,7 @@ import { getApp, getEmail } from "@/lib/apps";
 const app = getApp("nudge");
 
 export const metadata: Metadata = {
-  title: "Nudge Privacy Policy",
+  title: { absolute: "Nudge Privacy Policy" },
   description:
     "How Nudge, the mobile companion for plans from your AI assistant, handles your information.",
   alternates: { canonical: legalHref(app, "privacy") },

@@ -39,12 +39,12 @@ const schibsted = localFont({
 });
 
 export const metadata: Metadata = {
-  title: app.name,
+  title: { absolute: app.name },
   description: `${app.description} Find answers, learn how it works, or write to us.`,
   alternates: { canonical: href },
   openGraph: {
     type: "website",
-    siteName: "Lipsum",
+    siteName: app.name,
     title: app.name,
     description: app.description,
     url: href,
