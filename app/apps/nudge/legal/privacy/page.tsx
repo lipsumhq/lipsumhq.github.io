@@ -88,7 +88,7 @@ const sections: LegalSection[] = [
         <ul>
           <li>
             <strong>Plans and structure:</strong> plan titles, summaries,
-            interactive HTML plan pages and manifests, plan covers (background
+            interactive plan pages and manifests, plan covers (background
             colour and vector shapes), schedule times (<code>when</code> and
             trigger schedules), assistant-defined layouts for Home, widgets,
             Live Activities or Live Updates, and the plan bar, categories, and
