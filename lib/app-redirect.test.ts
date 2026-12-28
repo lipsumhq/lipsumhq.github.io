@@ -3,6 +3,9 @@ import { describe, it } from "node:test";
 import {
   detectPlatform,
   getAppStoreId,
+  isInAppBrowser,
+  renderHandoffHtml,
+  resolveAppAction,
   resolveAppRedirect,
   type RedirectableApp,
 } from "./app-redirect.ts";
@@ -45,6 +48,16 @@ const UA_MACOS =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 const UA_WINDOWS_PHONE =
   "Mozilla/5.0 (Windows Phone 10.0; Android 6.0.1; Microsoft; Lumia 950) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.116 Mobile Safari/537.36 Edge/15.14900";
+const UA_IG_IOS =
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/22C152 Instagram 360.0.0.29.104 (iPhone16,2; iOS 18_2; en_US; en; scale=3.00; 1290x2796; 672581242)";
+const UA_IG_ANDROID =
+  "Mozilla/5.0 (Linux; Android 15; Pixel 9 Build/AP3A.241005.015; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.6778.135 Mobile Safari/537.36 Instagram 360.0.0.52.192 Android (35/15; 420dpi; 1080x2424; Google; Pixel 9; tokay; tokay; en_US; 672581242)";
+const UA_FB_IOS =
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/22C152 [FBAN/FBIOS;FBAV/490.0.0.45.107;FBBV/672581242]";
+const UA_TIKTOK_IOS =
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/22C152 BytedanceWebview/d8a21c6";
+const UA_KAKAO_IOS =
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/22C152 KAKAOTALK 11.2.0";
 
 function headersWith(init: Record<string, string>): Headers {
   return new Headers(init);
@@ -280,5 +293,120 @@ describe("resolveAppRedirect", () => {
       ),
       "http://localhost:3000/apps/crescendo",
     );
+  });
+});
+
+describe("isInAppBrowser", () => {
+  it("detects Instagram, Facebook, TikTok, and KakaoTalk in-app browsers", () => {
+    for (const ua of [
+      UA_IG_IOS,
+      UA_IG_ANDROID,
+      UA_FB_IOS,
+      UA_TIKTOK_IOS,
+      UA_KAKAO_IOS,
+    ]) {
+      assert.equal(isInAppBrowser(headersWith({ "user-agent": ua })), true, ua);
+    }
+  });
+
+  it("returns false for regular Safari, Chrome, desktop, and crawlers", () => {
+    for (const ua of [
+      UA_IPHONE,
+      UA_IPAD,
+      UA_ANDROID,
+      UA_MACOS,
+      "kakaotalk-scrap/1.0; +https://devtalk.kakao.com/t/scrap/33984",
+      "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+    ]) {
+      assert.equal(
+        isInAppBrowser(headersWith({ "user-agent": ua })),
+        false,
+        ua,
+      );
+    }
+  });
+});
+
+describe("resolveAppAction", () => {
+  it("returns a handoff page for Instagram iOS when an App Store link exists", () => {
+    const action = resolveAppAction(
+      CRESCENDO,
+      headersWith({ host: "go.lipsum.fun", "user-agent": UA_IG_IOS }),
+      new URL("https://go.lipsum.fun/crescendo"),
+    );
+    assert.deepEqual(action, {
+      kind: "handoff",
+      platform: "ios",
+      store: "App Store",
+      storeHref: "https://apps.apple.com/app/id6777970332",
+      websiteHref: "https://lipsum.fun/apps/crescendo",
+    });
+  });
+
+  it("returns a handoff page for Instagram Android when Google Play exists", () => {
+    const action = resolveAppAction(
+      SELAH,
+      headersWith({ host: "go.lipsum.fun", "user-agent": UA_IG_ANDROID }),
+      new URL("https://go.lipsum.fun/selah"),
+    );
+    assert.deepEqual(action, {
+      kind: "handoff",
+      platform: "android",
+      store: "Google Play",
+      storeHref: "https://play.google.com/store/apps/details?id=kr.selah.selah",
+      websiteHref: "https://selah.kr/",
+    });
+  });
+
+  it("still redirects Instagram Android to the app page when Android store is unavailable", () => {
+    const action = resolveAppAction(
+      CRESCENDO,
+      headersWith({ host: "go.lipsum.fun", "user-agent": UA_IG_ANDROID }),
+      new URL("https://go.lipsum.fun/crescendo"),
+    );
+    assert.deepEqual(action, {
+      kind: "redirect",
+      destination: "https://lipsum.fun/apps/crescendo",
+    });
+  });
+
+  it("keeps direct 302 redirect for regular Safari iOS", () => {
+    const action = resolveAppAction(
+      CRESCENDO,
+      headersWith({ host: "go.lipsum.fun", "user-agent": UA_IPHONE }),
+      new URL("https://go.lipsum.fun/crescendo"),
+    );
+    assert.deepEqual(action, {
+      kind: "redirect",
+      destination: "https://apps.apple.com/app/id6777970332",
+    });
+  });
+});
+
+describe("renderHandoffHtml", () => {
+  it("renders store CTA, website link, smart banner meta, and escaped content without target=_blank", () => {
+    const html = renderHandoffHtml(
+      {
+        name: 'Crescendo & "Friends"',
+        description: "A <practice> journal for musicians.",
+        iconSrc: "/_next/static/media/crescendo.jpg",
+        websiteHost: undefined,
+      },
+      {
+        kind: "handoff",
+        platform: "ios",
+        store: "App Store",
+        storeHref: "https://apps.apple.com/app/id6777970332",
+        websiteHref: "https://lipsum.fun/apps/crescendo",
+      },
+    );
+
+    assert.match(html, /Crescendo &amp; &quot;Friends&quot;/);
+    assert.match(html, /A &lt;practice&gt; journal for musicians\./);
+    assert.match(html, /href="https:\/\/apps\.apple\.com\/app\/id6777970332"/);
+    assert.match(html, /Download on the App Store/);
+    assert.match(html, /href="https:\/\/lipsum\.fun\/apps\/crescendo"/);
+    assert.match(html, /apple-itunes-app" content="app-id=6777970332"/);
+    assert.doesNotMatch(html, /target="_blank"/);
   });
 });
