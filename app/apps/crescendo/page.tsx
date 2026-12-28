@@ -20,6 +20,7 @@ import { getApp, getEmail } from "@/lib/apps";
 const app = getApp("crescendo");
 const href = `/apps/${app.slug}`;
 const appStore = app.links.find((l) => l.store === "App Store");
+const googlePlay = app.links.find((l) => l.store === "Google Play");
 const appStoreId = getAppStoreId(app);
 const email = getEmail(app);
 /** Opens a new email with the app's name as its subject. */
@@ -122,6 +123,24 @@ function Hero() {
             Download on the App Store
             <ArrowUpRight />
           </a>
+        )}
+        {googlePlay ? (
+          <a
+            href={googlePlay.href}
+            className="group inline-flex h-12 items-center gap-2 rounded-full bg-fg pr-5 pl-6 font-medium text-bg transition-opacity hover:opacity-85 active:opacity-70"
+          >
+            Get it on Google Play
+            <ArrowUpRight />
+          </a>
+        ) : (
+          <span className="inline-flex h-12 items-center gap-2.5 rounded-full bg-raise px-5 font-medium text-muted">
+            {/* A dot from the logo mark, standing in for "not yet". */}
+            <span
+              aria-hidden
+              className="size-1.5 rounded-full bg-current opacity-60"
+            />
+            Android coming soon
+          </span>
         )}
         <a
           href="#support"
