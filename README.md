@@ -14,33 +14,23 @@ pnpm dev        # http://localhost:3000
 
 ```bash
 pnpm lint
-pnpm build      # writes the static site to out/
+pnpm test
+pnpm build
 ```
 
 Built with Next.js 16 and Tailwind CSS 4. `pnpm` is pinned in `package.json`.
 
 ## Deploy
 
-Every push to `main` publishes the site. The workflow in
-`.github/workflows/deploy.yml` lints, runs `pnpm build`, and deploys `out/` to
-GitHub Pages. Progress shows in the repo's **Actions** tab.
+The site is hosted on **Vercel** (auto-deployed on every push to `main`, with
+preview deployments on pull requests). GitHub Actions in
+`.github/workflows/ci.yml` runs `pnpm lint`, `pnpm test`, and `pnpm build` on
+every push and PR.
 
-The site is a static export (`output: "export"` in `next.config.ts`), because
-GitHub Pages only serves files. So:
-
-- Every page is rendered at build time. Nothing that needs a server works:
-  API routes, server actions, `cookies()`/`headers()`, middleware, redirects.
-- Images are not resized. Keep files in `assets/` at about 3× the size they're
-  shown at.
-- `cacheComponents` and `partialPrefetching` stay off. They don't support
-  static export yet.
-
-**Domain:** `lipsum.fun` is set as the custom domain in the repo's Settings →
-Pages (with Actions deploys there's no `CNAME` file), and `lipsumhq.github.io`
-and `www.lipsum.fun` redirect to it. DNS is on Cloudflare: four A and four AAAA
-records on `lipsum.fun` pointing at GitHub Pages, and `www` as a CNAME to
-`lipsumhq.github.io`. Keep them **DNS only** (grey cloud); with Cloudflare's
-proxy on, GitHub can't issue or renew the HTTPS certificate. If the domain
+**Domain:** `lipsum.fun`, `www.lipsum.fun` (redirecting to `lipsum.fun`), and
+`go.lipsum.fun` (smart download redirect subdomain) are configured in the
+Vercel project's Domains settings. DNS is on Cloudflare; keep the records **DNS
+only** (grey cloud) so Vercel manages TLS certificates directly. If the domain
 changes, update `metadataBase` in `app/layout.tsx` too.
 
 ## Where things are
@@ -48,14 +38,32 @@ changes, update `metadataBase` in `app/layout.tsx` too.
 | Path                                 | What it is                                            |
 | ------------------------------------ | ----------------------------------------------------- |
 | `app/page.tsx`                       | The homepage: hero and apps                           |
-| `app/apps/<app>/page.tsx`            | An app's own page (Crescendo has one)                 |
+| `app/apps/<app>/page.tsx`            | An app's own page (Crescendo and Nudge have one)      |
 | `app/apps/<app>/legal/{privacy,terms}` | Each app's privacy policy and terms of service       |
+| `app/get/[slug]/route.ts`            | Smart download redirect handler (`go.lipsum.fun/<app>`) |
 | `lib/apps.ts`                        | The list of apps shown on the homepage                |
+| `lib/app-redirect.ts`                | Platform detection and redirect target resolution     |
 | `assets/apps/`                       | App icons                                             |
 | `components/`                        | Logo mark, wordmark, header, app card, legal page, Crescendo's figures |
 | `app/globals.css`                    | Colors (light and dark), motion, legal page text      |
 | `app/icon.svg`                       | The favicon                                           |
 | `brand/`                             | PNG exports of the logo, mark and app icons           |
+
+### Smart download links (`go.lipsum.fun/<app>`)
+
+Every app in `lib/apps.ts` automatically gets a shareable redirect link at
+`https://go.lipsum.fun/<slug>` (for example `https://go.lipsum.fun/selah`,
+`https://go.lipsum.fun/crescendo`, `https://go.lipsum.fun/nudge`). Locally,
+test with `http://go.localhost:3000/<slug>` (or `http://localhost:3000/get/<slug>`):
+
+- **iPhone / iPad** → HTTP 302 to the app's App Store link (when present).
+- **Android** → HTTP 302 to the app's Google Play link (when present).
+- **Desktop, link-preview crawlers, or unavailable stores** → HTTP 302 to the
+  app's external `website`, else its `page` on `https://lipsum.fun`, else
+  `https://lipsum.fun/`, keeping any incoming query parameters (such as UTM tags).
+
+App pages with an App Store link also emit Apple's native Smart App Banner
+(`<meta name="apple-itunes-app">`) automatically from `lib/apps.ts`.
 
 ### Add an app
 
@@ -71,9 +79,7 @@ the full-width card, so order matters a little.
 
 Crescendo's is `app/apps/crescendo/page.tsx`: what the app does, how to get
 help, and links to its legal pages. It is Crescendo's Support URL and Marketing
-URL on the App Store, as `https://lipsum.fun/apps/crescendo`. (`trailingSlash:
-true` in `next.config.ts` emits `<route>/index.html`, so GitHub Pages serves
-URLs with a trailing slash and redirects the slashless form to it.)
+URL on the App Store, as `https://lipsum.fun/apps/crescendo`.
 
 Set `page` on the app in `lib/apps.ts` and the homepage card and the legal
 pages link to it. `email` is the address the app's pages give for help.

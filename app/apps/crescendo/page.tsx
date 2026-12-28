@@ -14,11 +14,13 @@ import {
   legalHref,
   type LegalDoc,
 } from "@/components/legal/legal-page";
+import { getAppStoreId } from "@/lib/app-redirect";
 import { getApp, getEmail } from "@/lib/apps";
 
 const app = getApp("crescendo");
 const href = `/apps/${app.slug}`;
 const appStore = app.links.find((l) => l.store === "App Store");
+const appStoreId = getAppStoreId(app);
 const email = getEmail(app);
 /** Opens a new email with the app's name as its subject. */
 const mailto = `mailto:${email}?subject=${encodeURIComponent(app.name)}`;
@@ -34,6 +36,7 @@ export const metadata: Metadata = {
   title: app.name,
   description: `${app.description} Get the app, find answers, or write to us.`,
   alternates: { canonical: href },
+  ...(appStoreId ? { itunes: { appId: appStoreId } } : {}),
   openGraph: {
     type: "website",
     siteName: "Lipsum",

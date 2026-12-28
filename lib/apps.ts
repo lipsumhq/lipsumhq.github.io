@@ -69,8 +69,13 @@ export const apps: App[] = [
   },
 ];
 
+export function findApp(slug: string): App | undefined {
+  const normalized = slug.toLowerCase();
+  return apps.find((a) => a.slug === normalized);
+}
+
 export function getApp(slug: string): App {
-  const app = apps.find((a) => a.slug === slug);
+  const app = findApp(slug);
   if (!app) throw new Error(`No app with slug "${slug}"`);
   return app;
 }

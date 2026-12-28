@@ -11,11 +11,13 @@ import {
 import { NudgeCards } from "@/components/nudge/cards";
 import { NudgeConnect } from "@/components/nudge/connect";
 import { NudgeTiles } from "@/components/nudge/tiles";
+import { getAppStoreId } from "@/lib/app-redirect";
 import { getApp, getEmail } from "@/lib/apps";
 
 const app = getApp("nudge");
 const href = `/apps/${app.slug}`;
 const appStore = app.links.find((l) => l.store === "App Store");
+const appStoreId = getAppStoreId(app);
 const googlePlay = app.links.find((l) => l.store === "Google Play");
 const email = getEmail(app);
 /** Opens a new email with the app's name as its subject. */
@@ -42,6 +44,7 @@ export const metadata: Metadata = {
   title: { absolute: app.name },
   description: `${app.description} Find answers, learn how it works, or write to us.`,
   alternates: { canonical: href },
+  ...(appStoreId ? { itunes: { appId: appStoreId } } : {}),
   openGraph: {
     type: "website",
     siteName: app.name,
