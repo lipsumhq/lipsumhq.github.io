@@ -63,7 +63,16 @@ export const apps: App[] = [
     description:
       "Ask your AI assistant for a plan. It arrives with its own cover, ready to tick off.",
     icon: nudgeIcon,
-    links: [],
+    links: [
+      {
+        store: "App Store",
+        href: "https://apps.apple.com/us/app/nudge-plans-from-your-ai/id6762180649",
+      },
+      {
+        store: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.jaeyoungcho.nudge",
+      },
+    ],
     page: "/apps/nudge",
     email: "support@lipsum.fun",
   },

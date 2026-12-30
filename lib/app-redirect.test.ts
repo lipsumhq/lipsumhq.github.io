@@ -34,8 +34,23 @@ const CRESCENDO: RedirectableApp = {
 
 const NUDGE: RedirectableApp = {
   slug: "nudge",
-  links: [],
+  links: [
+    {
+      store: "App Store",
+      href: "https://apps.apple.com/us/app/nudge-plans-from-your-ai/id6762180649",
+    },
+    {
+      store: "Google Play",
+      href: "https://play.google.com/store/apps/details?id=com.jaeyoungcho.nudge",
+    },
+  ],
   page: "/apps/nudge",
+};
+
+const COMING_SOON: RedirectableApp = {
+  slug: "upcoming",
+  links: [],
+  page: "/apps/upcoming",
 };
 
 const UA_IPHONE =
@@ -127,6 +142,7 @@ describe("getAppStoreId", () => {
   it("extracts the numeric App Store ID from an App Store URL", () => {
     assert.equal(getAppStoreId(SELAH), "6758890087");
     assert.equal(getAppStoreId(CRESCENDO), "6777970332");
+    assert.equal(getAppStoreId(NUDGE), "6762180649");
     assert.equal(
       getAppStoreId({
         links: [
@@ -141,7 +157,7 @@ describe("getAppStoreId", () => {
   });
 
   it("returns undefined when an app has no App Store link", () => {
-    assert.equal(getAppStoreId(NUDGE), undefined);
+    assert.equal(getAppStoreId(COMING_SOON), undefined);
   });
 });
 
@@ -158,6 +174,18 @@ describe("resolveAppRedirect", () => {
         ORIGIN,
       ),
       "https://play.google.com/store/apps/details?id=kr.selah.selah",
+    );
+    assert.equal(
+      resolveAppRedirect(NUDGE, headersWith({ "user-agent": UA_IPHONE }), ORIGIN),
+      "https://apps.apple.com/us/app/nudge-plans-from-your-ai/id6762180649",
+    );
+    assert.equal(
+      resolveAppRedirect(
+        NUDGE,
+        headersWith({ "user-agent": UA_ANDROID }),
+        ORIGIN,
+      ),
+      "https://play.google.com/store/apps/details?id=com.jaeyoungcho.nudge",
     );
   });
 
@@ -195,19 +223,19 @@ describe("resolveAppRedirect", () => {
     );
     assert.equal(
       resolveAppRedirect(
-        NUDGE,
+        COMING_SOON,
         headersWith({ "user-agent": UA_IPHONE }),
         ORIGIN,
       ),
-      "https://lipsum.fun/apps/nudge",
+      "https://lipsum.fun/apps/upcoming",
     );
     assert.equal(
       resolveAppRedirect(
-        NUDGE,
+        COMING_SOON,
         headersWith({ "user-agent": UA_ANDROID }),
         ORIGIN,
       ),
-      "https://lipsum.fun/apps/nudge",
+      "https://lipsum.fun/apps/upcoming",
     );
   });
 
@@ -268,11 +296,22 @@ describe("resolveAppRedirect", () => {
         NUDGE,
         headersWith({
           "x-forwarded-host": "go.lipsum.fun",
-          "user-agent": UA_ANDROID,
+          "user-agent": UA_MACOS,
         }),
         new URL("https://go.lipsum.fun/nudge"),
       ),
       "https://lipsum.fun/apps/nudge",
+    );
+    assert.equal(
+      resolveAppRedirect(
+        COMING_SOON,
+        headersWith({
+          "x-forwarded-host": "go.lipsum.fun",
+          "user-agent": UA_ANDROID,
+        }),
+        new URL("https://go.lipsum.fun/upcoming"),
+      ),
+      "https://lipsum.fun/apps/upcoming",
     );
     assert.equal(
       resolveAppRedirect(
@@ -380,6 +419,63 @@ describe("resolveAppAction", () => {
       kind: "redirect",
       destination: "https://apps.apple.com/app/id6777970332",
     });
+  });
+
+  it("routes go.lipsum.fun/nudge to App Store / Google Play on mobile browsers and handoff in in-app browsers", () => {
+    assert.deepEqual(
+      resolveAppAction(
+        NUDGE,
+        headersWith({ host: "go.lipsum.fun", "user-agent": UA_IPHONE }),
+        new URL("https://go.lipsum.fun/nudge"),
+      ),
+      {
+        kind: "redirect",
+        destination:
+          "https://apps.apple.com/us/app/nudge-plans-from-your-ai/id6762180649",
+      },
+    );
+    assert.deepEqual(
+      resolveAppAction(
+        NUDGE,
+        headersWith({ host: "go.lipsum.fun", "user-agent": UA_ANDROID }),
+        new URL("https://go.lipsum.fun/nudge"),
+      ),
+      {
+        kind: "redirect",
+        destination:
+          "https://play.google.com/store/apps/details?id=com.jaeyoungcho.nudge",
+      },
+    );
+    assert.deepEqual(
+      resolveAppAction(
+        NUDGE,
+        headersWith({ host: "go.lipsum.fun", "user-agent": UA_IG_IOS }),
+        new URL("https://go.lipsum.fun/nudge"),
+      ),
+      {
+        kind: "handoff",
+        platform: "ios",
+        store: "App Store",
+        storeHref:
+          "https://apps.apple.com/us/app/nudge-plans-from-your-ai/id6762180649",
+        websiteHref: "https://lipsum.fun/apps/nudge",
+      },
+    );
+    assert.deepEqual(
+      resolveAppAction(
+        NUDGE,
+        headersWith({ host: "go.lipsum.fun", "user-agent": UA_IG_ANDROID }),
+        new URL("https://go.lipsum.fun/nudge"),
+      ),
+      {
+        kind: "handoff",
+        platform: "android",
+        store: "Google Play",
+        storeHref:
+          "https://play.google.com/store/apps/details?id=com.jaeyoungcho.nudge",
+        websiteHref: "https://lipsum.fun/apps/nudge",
+      },
+    );
   });
 });
 
