@@ -256,10 +256,15 @@ function Support() {
                 <p>
                   Tap <strong>Delete account</strong> and confirm. Deleting your
                   account removes your plans, saved page data, progress, tracked
-                  entries, sessions, categories, push tokens, and assistant
-                  connections from our server, clears Nudge’s data on this
-                  device, and revokes Sign in with Apple if you signed in with
-                  Apple. This can’t be undone.
+                  entries, sessions, categories, push tokens, assistant
+                  connections, PostHog usage data, and RevenueCat customer
+                  record, clears Nudge’s data on this device, and revokes Sign
+                  in with Apple if you signed in with Apple. This can’t be
+                  undone. Uninstalled the app?{" "}
+                  <Link href="/apps/nudge/delete-account">
+                    Request account deletion online
+                  </Link>
+                  .
                 </p>
               </Row>
 
