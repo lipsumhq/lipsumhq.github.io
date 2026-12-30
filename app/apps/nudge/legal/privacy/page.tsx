@@ -447,11 +447,11 @@ const sections: LegalSection[] = [
           in with Apple). This action cannot be undone.
         </p>
         <p>
-          Deleting your account also deletes your customer record in RevenueCat.
-          We delete the usage data linked to it in PostHog by hand, within 30
-          days. Apple and Google keep their own purchase records, and deleting
-          your account doesn’t cancel a subscription: cancel it in the App Store
-          or Google Play.
+          Deleting your account also deletes the usage data linked to it in
+          PostHog and your customer record in RevenueCat. PostHog may take some
+          time to finish. Apple and Google keep their own purchase records, and
+          deleting your account doesn’t cancel a subscription: cancel it in the
+          App Store or Google Play.
         </p>
       </>
     ),
