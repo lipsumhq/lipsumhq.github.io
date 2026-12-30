@@ -292,22 +292,78 @@ const sections: LegalSection[] = [
     ),
   },
   {
+    id: "usage-crash-reports-and-approximate-location",
+    title: "Usage, Crash Reports, and Approximate Location",
+    body: (
+      <>
+        <p>
+          We use PostHog to understand how Nudge is used and to fix problems.
+          The app sends it:
+        </p>
+        <ul>
+          <li>
+            <strong>Usage events:</strong> for example opening the app, the
+            screens you view, and actions such as connecting an assistant or
+            opening the Nudge Pro page
+          </li>
+          <li>
+            <strong>Crash and error reports:</strong> the type of error, where
+            in the app’s code it happened, and the screens and actions that led
+            up to it
+          </li>
+          <li>
+            <strong>Device and app details:</strong> device model, operating
+            system and app version, screen size, language, and network type
+          </li>
+          <li>
+            <strong>IP address and approximate location:</strong> PostHog uses
+            your IP address to derive an approximate location (country, region,
+            city, postal code, and approximate coordinates), then discards the
+            address. This doesn’t use your phone’s location permission or your
+            saved places
+          </li>
+        </ul>
+        <p>
+          These are linked to your Nudge account ID and to whether you have
+          Nudge Pro. They are not meant to include your name, email address, or
+          the content of your plans. The app filters error messages for such
+          details, though the filter may not catch everything.
+        </p>
+        <p>
+          This is on by default. You can turn it off at any time in{" "}
+          <strong>Nudge → More → Settings</strong> with{" "}
+          <strong>Share usage & crash diagnostics</strong>. Our server also
+          records its own usage events and errors under your account ID, such as
+          a completed sync or a connected assistant using Nudge. The switch
+          doesn’t affect those, and no location is derived from them.
+        </p>
+        <p>
+          When you send feedback from the app, we receive your message, its
+          category, your app and operating system version, and your device model.
+          It is delivered through PostHog, even when the switch is off, and
+          isn’t linked to your account.
+        </p>
+      </>
+    ),
+  },
+  {
     id: "information-we-do-not-collect",
     title: "Information We Do Not Collect",
     body: (
       <ul>
         <li>
-          No third-party advertising SDKs, no analytics or crash-reporting SDKs,
-          no cross-app tracking, and no selling your data
+          No third-party advertising SDKs, no cross-app tracking, and no selling
+          your data
         </li>
         <li>
           Nudge does not run AI models on our server and does not read your
           assistant conversations outside the tool calls you authorize
         </li>
         <li>
-          We do not collect, upload, or share your location, saved places, GPS
+          We do not collect, upload, or share your saved places, GPS
           coordinates, or calendar events — optional place and calendar triggers
-          stay strictly on your device
+          stay strictly on your device. The approximate location we do collect
+          comes only from your IP address, as described above
         </li>
       </ul>
     ),
@@ -339,6 +395,18 @@ const sections: LegalSection[] = [
             service: "Neon",
             purpose: "Managed PostgreSQL database in the United States",
             data: "Account profiles, active session metadata (IP address and user agent), synced plans (including covers, schedule times, and surfaces), saved page data, progress, sessions, tracked entries, categories, OAuth connections, push tokens, random per-install device ID, device IANA time zone, notification preference, and sync change history",
+          },
+          {
+            service: "PostHog",
+            purpose:
+              "Usage analytics, crash and error reports, and delivery of in-app feedback",
+            data: "Nudge account ID, usage events, crash and error reports, device and app details, IP address (discarded once the approximate location is derived), that approximate location, and feedback messages. Stored in the United States",
+          },
+          {
+            service: "RevenueCat",
+            purpose:
+              "Checking and managing Nudge Pro subscriptions bought through Apple or Google",
+            data: "Nudge account ID, the products, prices, and dates of purchases and renewals, and basic app and device details. It doesn’t receive your payment details",
           },
           {
             service: "AI Assistants You Connect",
@@ -377,6 +445,13 @@ const sections: LegalSection[] = [
           database, clears local data, widgets, shortcuts, and Spotlight entries
           from your device, and revokes Sign in with Apple tokens (if you signed
           in with Apple). This action cannot be undone.
+        </p>
+        <p>
+          Deleting your account also deletes your customer record in RevenueCat.
+          We delete the usage data linked to it in PostHog by hand, within 30
+          days. Apple and Google keep their own purchase records, and deleting
+          your account doesn’t cancel a subscription: cancel it in the App Store
+          or Google Play.
         </p>
       </>
     ),
@@ -479,7 +554,7 @@ export default function Page() {
     <LegalPage
       app={app}
       doc="privacy"
-      effective="December 25, 2026"
+      effective="December 29, 2026"
       sections={sections}
     />
   );
